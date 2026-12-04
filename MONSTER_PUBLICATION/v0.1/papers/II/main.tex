@@ -1,0 +1,189 @@
+\input{../../shared/common.tex}
+\title{Boundary Reconstruction and Local Reconnection in Cubical Code Networks\\\large Paper II of the Monster research series}
+\author{Hilmir Frímann Halldórsson\\\small With Codex and GPT (AI research and manuscript assistance)}\date{Version 0.1 / 4 December 2026}
+\begin{document}\maketitle\reviewnotice
+\begin{abstract}
+We study two explicitly prescribed interfaces for cubes carrying registered binary Golay codes. Normal-channel matching has an exact boundary dimension and compact-mode kernel for every rectangular box and every handedness field. Its affine slope quotient is a unitary hexacode transfer over $\F_4$, and controlled labelled boundary responses reconstruct every interior handedness by a constructive induction. Replacing the ports with one of four nearest genuine sextets changes the interior kernel to an ordinary graph cycle space while preserving the even-slope response. The new diagonal field is determined only modulo an exactly classified family of eight-cell source moves. We prove that these moves preserve complete boundary codes and the inherited code-loop cubic, construct local state lifts, and exhibit a restricted obstruction to making all such lifts commute. The corrected three-port lemma is included in full. These are static finite-field networks with adopted matching rules, not a physical evolution law or a new Monster action on an infinite web.
+\end{abstract}\tableofcontents
+
+\section{Definitions and the two original interfaces}\label{sec:model}
+The results are mathematically independent of Griess multiplication. We recall the local definitions so that the paper can be read without the rest of the series. Label cube vertices by $v\in\F_2^3$, coordinates by $(j,v)$ with index $8j+v$, and write $C$ for the span of the eight stars $\{u,u+e_0,u+e_1,u+e_2\}$. Let $D_h$ span the shortest antipodal paths with determinant sign $h=\pm1$, where the sign in the $0/1$ embedding is $\operatorname{sgn}(p)(-1)^{\wt(u)}$. These are Type-II $[8,4,4]$ codes, $C\cap D_h=\{0,\one\}$, and
+\begin{equation}G_h=\{(a+c,b+c,a+b+c):a,b\in C,c\in D_h\}\label{eq:G}\end{equation}
+is self-dual, doubly even and has minimum weight eight. Its complete weight enumerator is $1+759z^8+2576z^{12}+759z^{16}+z^{24}$. Paper I proves the conditional construction. Here it is local input, whose exhaustive 4,096-word lists are retained.
+
+Cells have integer lower corners $n$ in a finite open $a\times b\times c$ rectangle, or in $\mathbb Z^3$. Local vertex $v$ is at $n+v$. Full vertex matching identifies all twelve bits on each shared face. Normal-channel matching identifies only the four bits of channel $j$ on a face perpendicular to axis $j$. The six normal ports are $P_{j,\epsilon}=\{(j,v):v_j=\epsilon\}$. Exterior ports remain distinct, including at a shared physical vertex. Put
+\begin{equation}N=abc,\quad S=ab+bc+ca,\quad E=3N-S,\quad K=(a-1)(b-1)(c-1).\label{eq:counts}\end{equation}
+There are $E$ internal ports and $2S$ external ports, hence $8S$ boundary bits. Throughout, $X$ denotes the matched state space and $\mathcal B$ its boundary projection. A boundary \emph{code} is the whole admissible subspace, not one observed word. General codes-on-graphs duality provides useful context~\cite{S005,S006}; our counts and inverse theorem use the particular local code and labels.
+
+Full matching is rigid. Restriction of each of $C,D_+,D_-$ to any square face is bijective: a kernel word would be the opposite face mask, which none of these codes contains. Thus one full face and the neighbouring sign determine the whole neighbouring word. In common physical-parity coordinates $p=v+(n\bmod2)$, the sign is
+\begin{equation}\tau(n)=(-1)^{n_x+n_y+n_z}h(n).\label{eq:tau}\end{equation}
+The eight moving bits agree globally. On the fixed part, $I=D_+\cap D_-=\langle255,105\rangle$ is fixed by every face transport. In the two-dimensional quotient by $I$, a $+\to-$ transition along axis $j$ is $R^j$, with
+\[
+R=\begin{pmatrix}1&1\\1&0\end{pmatrix},\quad R^3=I;
+\]
+the reverse transition is its inverse. Uniform and straight two-and-two elementary squares are flat; the other ten of the sixteen sign patterns have a nonidentity quotient rotation and fixed space exactly $I$. A sign change in a flat field must extend across its transverse plane, and two perpendicular change planes would produce a nonflat square. Hence all squares are flat exactly when $\tau$ depends on at most one coordinate. Full matching has dimension twelve in this case and ten otherwise. On $\mathbb Z^3$ these are dimensions of the complete configuration spaces, not densities. With only the moving checks and no local completion law, the dimension on a finite box is instead $8+(a+1)(b+1)(c+1)$; adjacency alone does not supply the missing code constraints.
+
+\section{Exact dimensions and local extension for normal matching}\label{sec:old}
+\begin{lemma}[Corner and constant-port lemma]\label{lem:corner}
+The mask occupying the three normal ports incident to any corner is a dodecad in both $G_h$. The only codewords supported in that corner mask are zero and the mask. A word constant on all six ports, with constants $c_j^0,c_j^1$, belongs to either local code exactly when
+\begin{equation}c_0^0+c_0^1=c_1^0+c_1^1=c_2^0+c_2^1.\label{eq:constant}\end{equation}
+\end{lemma}
+\begin{proof}
+Each channel face is an affine function $v_j$ or $1+v_j$. Pairwise differences are diagonal rectangles or their complements in $C$; their sum is a parity tetrahedron or complement in both $D_h$. Equation~\eqref{eq:G} gives the corner word. Two disjoint nonzero words supported inside its twelve positions would have total weight at least sixteen, so no proper nonzero subword is a codeword. For constant ports the channel functions are $c_j^0+(c_j^0+c_j^1)v_j$. Unequal slopes give a square-face difference, absent from $C$; equal slopes give the required rectangles and tetrahedron. This proves~\eqref{eq:constant}.
+\end{proof}
+The projection onto any three corner ports therefore has rank eleven and two completions; its image is the even-parity subspace of the twelve input bits. Constant input ports have only constant output completions.
+
+\begin{theorem}[Dimensions and one-cell extension]\label{thm:old}
+For every fixed handedness field,
+\begin{equation}\dim X=4S+K=N+3S+a+b+c-1,\quad\dim\ker(X\to\mathcal B)=K,\quad\dim\mathcal B=4S.\label{eq:olddims}\end{equation}
+The boundary code is self-dual. Every chosen word at one cell extends to the finite rectangle; for every sign assignment on $\mathbb Z^3$, it also extends to an infinite matched state.
+\end{theorem}
+\begin{proof}
+There are $12N$ local coefficient bits and $4E$ equality rows. A row dependence gives matched selected masks, exterior zero, whose local masks are in $G_h$ by self-duality. Conversely each such zero-boundary state is a row dependence. A lexicographic sweep and Lemma~\ref{lem:corner} give at most one free completion bit at a cell whose three outgoing ports are internal, hence at most $K$ freedoms. Every elementary $2\times2\times2$ block supplies a dependence comprising its 48 internal equality rows; locally these are corner dodecads. The $K$ block relations are independent: choose the smallest lower corner in a nonempty sum and an internal row incident to it, which cannot be cancelled by a later block. Thus the dependence rank and the zero-boundary dimension are $K$. Subtracting the row rank gives~\eqref{eq:olddims}.
+
+For one-cell extension, suppose a functional on a selected cell annihilates every global state. It is a combination of equality rows. The corresponding matched masks are valid local words except possibly at that cell. For each other cell choose a sweep orientation putting it before the selected cell. Induction from exterior zero and the corner lemma makes every port constant. On each nonselected cell the three opposite-port slopes agree by~\eqref{eq:constant}. Summing slopes along any axis cancels internal matches and exterior zero, so the selected cell's three slopes agree too. Its mask lies in its local code and the functional is zero. The local projection has no nonzero annihilator and is surjective. Nested finite boxes and compactness of the finite-alphabet product space give the infinite extension.
+
+Finally, summing local dot products cancels every internal matched bit twice, so $\mathcal B$ is self-orthogonal. Its dimension is half the boundary length, proving self-duality.
+\end{proof}
+The extension statement prescribes one cell, not arbitrary simultaneous words at many cells. Every compactly supported mode is a sum of the corner-block modes, which belong cellwise to both signs. Such modes cannot distinguish handedness. Reversing a single local sign imposes exactly two restrictions, by local surjectivity and $\dim(G_+\cap G_-)=10$, while the compact kernel is unchanged. The two boundary codes then intersect in codimension two. For the converse inclusion, subtract two lifts of the same boundary word; the exceptional-cell argument in the proof makes their difference a common compact mode. Larger multiple-flip codimensions do not generally equal twice the number of flips.
+
+\section{Hexacode transport and a constructive inverse}\label{sec:inverse}
+Write the four bits of a port in their two remaining coordinate bits $u,v$ (lower axis varies first):
+\begin{equation}f(u,v)=d+ru+sv+puv.\label{eq:face}\end{equation}
+Here $p$ is parity, $(r,s)$ is slope and $d=f(0,0)$ is constant. Opposite port parities agree; incoming parities sum to zero by the corner lemma. On the even sector $p=0$, all incoming slopes are free and outgoing slopes are unique, independent of constants. In packed bit order their two transfer matrices have columns
+\begin{equation}T_+^{\rm raw}=(42,55,47,22,37,62),\qquad T_-^{\rm raw}=(31,41,26,61,59,21).\label{eq:raw}\end{equation}
+The complete local enumeration proves these identities on all 64 inputs in either sign, using all 8,192 local words to determine fibres. The port frames with columns $(2,3),(3,2),(1,2)$ identify slopes with $\F_4$, $\omega^2+\omega+1=0$, on \emph{both} ends of every edge. In these same frames the matrices are
+\begin{equation}T_h=P+\omega^hJ=I+(\omega^h-1)J,\quad J=\one\one^T,\quad P=I+J.\label{eq:T}\end{equation}
+Because $J^2=J$ and $PJ=0$, $T_h^{-1}=T_{-h}$ and $T_h^3=I$. It is unitary for the standard Hermitian form. It fixes the transverse plane pointwise and acts by $\omega^h$ on the balanced line. Conversely these conditions, with a nonidentity balanced action, leave exactly these two unitary maps.
+
+The graph $(x,T_hx)$ is a $[6,3,4]$ hexacode, not the entire binary Golay code. For $h=+$, row scalings $(1,\omega^2,\omega^2)$ and column scalings $(\omega^2,\omega,\omega)$ turn the transfer block into
+\[
+\begin{pmatrix}1&1&1\\1&\omega&\omega^2\\1&\omega^2&\omega\end{pmatrix}.
+\]
+The graph has weight enumerator $1+45z^4+18z^6$. The old six ports are not a genuine Golay sextet; only their slope quotient is being identified. Sweeping a rectangle in increasing coordinates gives a global $\F_4$-linear response $A_h$ on $S$ incoming symbols. Summing local Hermitian identities cancels internal edges and makes $A_h$ unitary. Its graph is Hermitian self-dual of length $2S$ and dimension $S$. A weight-two graph word would have one input and one output, but a single input has three nonzero unique-path outputs (straight, or immediately turned into either other axis), so its minimum distance is at least four. No exact general distance formula is claimed.
+
+\begin{theorem}[Labelled handedness reconstruction]\label{thm:inverse}
+For every finite known labelled rectangle, its complete boundary code determines $h$. It suffices to prescribe one nonzero even-slope probe at each low-$x$ port and read selected high-$y$ outputs in the same $z$ slice.
+\end{theorem}
+\begin{proof}
+To recover $(x,y,z)$, use the probe entering at $(0,y,z)$ and observe the high-$y$ port at $(x,b-1,z)$. A directed path contributing to this response lies in $[0,x]\times[y,b-1]\times\{z\}$. Decode increasing $x$, then decreasing $y$. All cells of that rectangle except the target are already known. Evaluate the two target signs. Paths avoiding the target contribute equally; exactly one path goes through it, straight along $x$ then straight along $y$. Its prefix and suffix factors are invertible, and the difference of the two target off-diagonal blocks is invertible (in normalized frames it is scalar $\omega+\omega^2=1$). Thus the two predicted outputs differ on the nonzero probe. Exactly one matches. Induction recovers every sign. Equality of complete boundary codes implies equality of all these uniquely defined responses, hence equality of the sign fields.
+\end{proof}
+An implementation needs $bc$ probes, $abc$ two-bit readings, and $O(a^2b^2c)$ cell-transfer work with the simple rectangle evaluator. This is not a minimal-probe claim. The algorithm is:
+\begin{enumerate}
+\item Store the selected probe responses for each $z$ slice.
+\item For $x=0,\ldots,a-1$ and $y=b-1,\ldots,0$, evaluate the known rectangle twice, assigning the target sign $+$ then $-$.
+\item Choose the unique matching prediction and retain that sign for later rectangles.
+\end{enumerate}
+It reads no hidden assignment. A single admissible boundary word, including zero, does not identify the rules. Unknown boundary relabelings or port frames define a different inverse problem. The theorem does not identify the interior state, whose compact freedom remains $K$.
+Simultaneous signed spatial-axis and channel relabelings act covariantly by $h'(gn)=\det(g)h(n)$; all 48 actions were checked in the retained finite examples. For a fixed labelled field, the surviving symmetries within this geometric group are exactly its stabilizer under that rule, by Theorem~\ref{thm:inverse}. Channel cycling alone with fixed cells and ports fails: the retained adjacent-cell words \texttt{0x300ce4} and \texttt{0x6088d2} have common interface mask 12, but their cycled words \texttt{0x0ce430} and \texttt{0x88d260} give masks 4 and 8. This does not classify every abstract boundary-code automorphism.
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{../../figures/II_transfer_cycle.pdf}\caption{The directed slope law and the tree-routing mechanism behind the later state commutator. The right panel illustrates two paths with the same endpoint residual; their sum is a zero-boundary cycle. It is an explanatory diagram of Equation~\eqref{eq:commutator}, not an additional experiment.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{../../figures/II_network.pdf}\caption{Left: the target-crossing path in the decoder; all other cells in its rectangle are already known. Right: the later reconnection source move on eight cells. These are distinct constructions; the right panel uses the local handedness at each cell.}\label{fig:network}\end{figure}
+
+\section{Cubic signs on the boundary}\label{sec:phase}
+The concatenation of local words is a doubly-even code. Its classical code-loop square, commutator and associator are the sums of local forms $q=\wt/4$, $b=|x\cap y|/2$ and $a=|x\cap y\cap z|$ modulo two~\cite{S003,S023,S029}. This central summation is an adopted multiplication convention, not a new native evolution law.
+
+\begin{theorem}[Signed boundary weight]\label{thm:signed}
+For any finite bipartite graph of doubly-even local codes with disjoint matched ports, the total local square form is
+\begin{equation}q(x)=\frac{B_1(x)-B_0(x)}4\pmod2,\label{eq:signed}\end{equation}
+where $B_0,B_1$ are exterior Hamming weights on the two vertex colours. The numerator is divisible by four. Thus the cubic and its polarizations descend to the boundary. They agree across two attachments on the same bipartite graph with the same labelled exterior colour assignment, or with that assignment globally reversed. Arbitrary differently coloured boundary identifications are not covered.
+\end{theorem}
+\begin{proof}
+Let $I$ count occupied internal bits once. The local weights summed on the two colours are $W_0=B_0+I$ and $W_1=B_1+I$, each divisible by four. Then $W_0+W_1=(B_1-B_0)+2W_0$, and the final term is divisible by eight. This proves~\eqref{eq:signed}; polarization proves the other assertions.
+\end{proof}
+This stronger CP13 proof also applies to the original normal model. A factor set on any boundary basis is obtained by the cubic polynomial formula in Paper I, and the associated loop has $2^{4S+1}$ elements. The choice of central section is not canonical. No Griess product or Monster action on the network follows.
+
+The unsigned boundary quarter-weight is generally wrong. In the original normal model, parity fields have the form $p_x(y,z)=u_y(y)+u_z(z)$ and cyclic variants, with a common constant gauge in the three potentials. Let $I(x)$ count occupied internal bits once. Since the total local weight is $\wt(\pi x)+2I(x)$ and is divisible by four, the boundary is doubly even precisely when $I(x)$ is even for every state. Modulo two,
+\begin{align*}
+I(x)&=(a-1)\sum_{y,z}p_x(y,z)+(b-1)\sum_{x,z}p_y(x,z)+(c-1)\sum_{x,y}p_z(x,y)\\
+&=(b+c)\sum_xu_x(x)+(a+c)\sum_yu_y(y)+(a+b)\sum_zu_z(z).
+\end{align*}
+Every potential choice is realizable: prescribe the incoming port parities and arbitrary slopes and constants, then apply the local corner-completion sweep. The common constant gauge changes neither the parities nor this expression. It vanishes identically exactly when all three side counts have equal parity. Together with self-duality this proves the Type-II criterion, as in CP08, \S6.2. Even then an all-plus $2^3$ example has boundary mask \texttt{0x3aa6c9} of weight twelve and a lift \texttt{0x352244563041} of weight sixteen, in the retained ordering. Its inherited square is zero but unsigned quarter-weight gives one. A $2\times1\times1$ example has boundary weight fourteen, for which quarter-weight is not integral.
+
+\section{The reconnected interface and the corrected three-port lemma}\label{sec:reconnection}
+Choose a body diagonal $d=\{u,u+111\}$, represented by $u=0,1,2,3$. In channel $j$, let $\sigma_d$ exchange the antipodal vertices $u+e_j$ and $u+e_j+111$. The new code on the fixed physical slots is $\sigma_dG_h$. Equivalently, keep $G_h$ and change its matched tetrads to the star sextet. This is an adopted new model, not simultaneous passive relabeling of the old network.
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{../../figures/shared_ports.pdf}\caption{Exact old and reconnected ports for $d=0$, shared with Paper I. In this paper the new memberships define a changed matching rule; the physical slot indices themselves remain the interface coordinates.}\end{figure}
+
+The distinction is measurable. For a subset of $r$ of the three disjoint swaps, a word common to $G_h$ and $\sigma G_h$ must be fixed by $\sigma$: otherwise $w+\sigma w$ is a nonzero codeword of weight at most six. The $r$ equality conditions are independent, since a nonempty sum of their duads cannot belong to the self-dual distance-eight code. Hence $\dim(G_h\cap\sigma G_h)=12-r$. On a two-cell interface the old/new intersection dimensions are 20 with neither switch, 19 with one switch or aligned changed slots, and 18 with two different changed slots. The exact 300-case row witnesses are retained. Even the optional coherence condition $d(n+e_j)=d(n)+e_j$ in $\F_2^3/\langle111\rangle$, which permits four fields, does not remove this obstruction.
+
+\begin{lemma}[Three ports of a genuine sextet; corrected proof]\label{lem:three}
+For any three ports of a genuine Golay sextet, the projection of the code is exactly the twelve-bit subspace of common port parity. Its dimension is ten and every input has four completions.
+\end{lemma}
+\begin{proof}
+Take three \emph{complementary} tetrads $A,B,C$ and put $U=A\cup B\cup C$. A codeword supported in $U$ has weight zero, eight or twelve. Weight twelve would be $U$; adding the octad $A\cup B$ would leave the forbidden weight-four word $C$. Any octad $W\subset U$ other than the three pair unions intersects each of those unions in at most four, by minimum distance eight between distinct octads. Each point of $U$ belongs to exactly two pair unions, so the sum of the three intersections would be $2|W|=16$, but is at most twelve. Thus the shortened code on $U$ is exactly $0,A\cup B,A\cup C,B\cup C$, of dimension two. Projection to the other three tetrads has rank ten. Orthogonality to every pair union forces the three projected parities equal, and these two equations define a ten-dimensional space. Equality and four completions follow.
+\end{proof}
+This replaces E12-01: the original CP12 \S5.1 argument incorrectly described a particular intersection of size four as odd. The historical note remains unchanged; the proof above is the accepted correction. GPT independently rebuilt both star/path codes and checked all $2\cdot4\cdot20=160$ sign/sextet/three-port cases, each with 1,024 images and four completions.
+
+All six port parities now equal a common $p$, which matching makes global. Even slopes have exactly the old transfer~\eqref{eq:T}, in the same physical frames, for every diagonal. Three incoming constants and slopes with common parity extend with two free output constants per cell. Consequently
+\begin{theorem}[Reconnected dimensions]\label{thm:new}
+For arbitrary $h,d$,
+\begin{equation}\dim X_{\rm new}=2N+3S+1,\quad\dim\ker\pi=2N-S+1,\quad\dim\mathcal B_{\rm new}=4S.\label{eq:newdims}\end{equation}
+The kernel is the binary cycle space of the cell graph, and the boundary is self-dual. Every single local word extends to a finite box or the infinite lattice.
+\end{theorem}
+\begin{proof}
+Incoming exterior words have $3S+1$ freedoms; a directed sweep contributes two independent constants at each cell. For zero exterior, $p=0$ and all incoming and then interior slopes vanish. The remaining internal ports are constant, with even degree at each cell, exactly the graph cycle space of dimension $E-N+1=2N-S+1$. Elementary coordinate squares span it, by moving paths across faces in the contractible box. Subtraction gives the boundary dimension, and summing local dot products proves self-duality. To extend a prescribed cell, add cells in increasing Manhattan distance; each new cell has at most three prescribed neighbour ports of common parity and Lemma~\ref{lem:three} applies. Compactness gives the infinite statement if needed.
+\end{proof}
+\begin{center}\begin{tabular}{rrrrrr}\toprule Box&Old total&New total&Old kernel&New kernel&Boundary\\\midrule
+$1^3$&12&12&0&0&12\\$2^3$&49&53&1&5&48\\$3^3$&116&136&8&28&108\\$4^3$&219&273&27&81&192\\$6^3$&557&757&125&325&432\\\bottomrule\end{tabular}\end{center}
+
+\section{Complete boundary equivalence and local moves}\label{sec:moves}
+The local odd equation in the common normalized frames is
+\begin{equation}y=T_hx+p(b_0+z\one),\qquad b_0=(\omega,1,\omega^2),\quad z=\rho_h(d).\label{eq:odd}\end{equation}
+With integer field encoding $0,1,2,3=0,1,\omega,\omega^2$, the $d=0,1,2,3$ rows of $\rho_+$ and $\rho_-$ are $(0,1,3,2)$ and $(0,3,2,1)$. For exact implementation, the raw tuples $(b,\ell,k)$ in $y=T_h^{\rm raw}x+pb$, $\sum d_{\rm ports}=\ell\cdot x+pk$ are
+\begin{center}\begin{tabular}{ccllll}\toprule& &0&1&2&3\\\midrule
+$h=+$&&$(63,63,0)$&$(33,5,1)$&$(10,40,1)$&$(20,18,1)$\\
+$h=-$&&$(63,63,0)$&$(10,18,1)$&$(20,5,1)$&$(33,40,1)$\\\bottomrule\end{tabular}\end{center}
+Here the six-bit mask $\ell$ takes the binary dot product with raw incoming slopes. This small complete table, checked against every local word, fixes the state law without an implicit convention.
+
+\begin{theorem}[Boundary equivalence fibres]\label{thm:fibres}
+For fixed $h$, exactly $4^K$ diagonal fields yield each complete boundary code; there are $4^{N-K}$ distinct codes. Two fields are equivalent precisely when their odd outgoing slope offsets agree. Their equivalence classes are generated by the eight-cell updates
+\begin{equation}
+z'(n)=z(n)+\begin{cases}t,&\sum(n-o)\text{ even},\\\omega^{h(n)}t,&\sum(n-o)\text{ odd},\end{cases}\qquad n\in o+\{0,1\}^3,\label{eq:move}
+\end{equation}
+with zero change outside and $t\in\F_4$.
+\end{theorem}
+\begin{proof}
+For two fields at odd parity and identical incoming exterior slopes, write the local output difference as $y_i=x_i+\Delta(n)$ with
+\[
+\Delta(n)=(\omega^{h(n)}-1)\sum_i x_i(n)+\delta z(n),\quad x_i(n)=\sum_{k<n_i}\Delta(n_0,\ldots,k,\ldots,n_2).
+\]
+This is an invertible triangular change between $\delta z$ and $\Delta$. Exterior difference vanishes exactly when every axial line sum of $\Delta$ is zero. Splitting each axis space into its zero-sum hyperplane and a complementary line shows the kernel is the tensor product of the three hyperplanes, of $\F_4$ dimension $K$.
+
+It remains to show that slopes determine the \emph{whole} boundary code. For fixed slopes the constants satisfy the ordinary edge-incidence equations, whose only exterior obstruction is the sum of boundary constants. For even words, self-duality paired with one odd reference fixes that sum from the odd reference's slopes. For an odd reference, local double evenness gives $\wt(\partial x)\equiv2Ep\pmod4$. At $p=1$, a port has weight $1+2rs+2d\pmod4$, so
+\begin{equation}\kappa:=\sum_{\rm exterior}d=N+\sum_{\rm exterior}rs\pmod2.\label{eq:kappa}\end{equation}
+Thus the apparent extra bit in CP12 is determined by the odd slopes. This completes both directions of equivalence.
+
+Adjacent two-point vectors span each zero-sum hyperplane. Their tensor products set $\Delta=t$ on an elementary eight-cell patch. Substituting the three incoming differences into the triangular inverse gives exactly~\eqref{eq:move}. These modes form a basis in $\Delta$ coordinates, proving completeness and the counts.
+\end{proof}
+The even inverse of Theorem~\ref{thm:inverse} still recovers $h$; it is blind to $d$. A retained $2^3$ witness has signs $(+,+,+,-,+,-,-,-)$ and equivalent diagonal fields $(0,0,0,0,0,0,0,0)$ and $(1,3,3,3,3,3,3,1)$ in the executable's lexicographic ordering. Their complete dimension-48 boundary codes agree by two independent constructions. The CP13 exhaustive census of all 65,536 fields at these signs gives 16,384 offsets, each with four preimages. It uses the proved descriptor theorem for full-code equivalence, not enumeration of all words of every boundary code. In the new model the boundary is Type II exactly when $E$ is even, by the same weight congruence and existence of odd states; this criterion differs from the old model.
+
+\section{Actual-state lifts and their commutator obstruction}\label{sec:lifts}
+An update of the field is not yet a bijection of states. For a fixed eight-cell patch $A$ and update~\eqref{eq:move}, construct one as follows.
+\begin{enumerate}
+\item Change $z$, hence $d$, keeping $h$ fixed.
+\item On every internal edge of $A$, add the zero-constant affine word with normalized slope $pt$, at both matched ends. Substitution in~\eqref{eq:odd} verifies all new slopes; exterior ports are unchanged.
+\item Compute the eight residuals of the local constant equations. Their sum is zero: unchanged boundary code supplies a completion, and the slope sweep fixes the same interior slopes, leaving a solvable incidence equation.
+\item Use a fixed rooted spanning tree. For each child edge complement its whole port exactly when the XOR of the residuals in that child subtree is one. This solves the constant equation without touching the exterior.
+\end{enumerate}
+The retained tree clears the first nonzero local coordinate in axis order $0,1,2$. Denote its linear solver by $R_A$. For a fixed transition the lift is binary-linear on the source state space; repeating it reverses the slope change and residual correction, so it is an involution. On a single patch compositions add $t$. Theorem~\ref{thm:signed} proves preservation of $q,b,a$, hence of the boundary cubic space and loop up to section. It does not supply a pointwise invariant sign section or a Griess automorphism.
+
+Field updates on different patches commute. Their state lifts may differ by an invisible constant cycle. For two independent nonzero scalars and odd parity, let $r_{AB}$ be the incidence vector of the common internal-edge set; otherwise set it to zero. The mixed second difference of the required constant sum is the symplectic pairing of the two slope shifts at each common edge. Hence the two orders differ by
+\begin{equation}Z_{AB}=R_A r_{AB}+R_B r_{AB},\qquad\partial Z_{AB}=0.\label{eq:commutator}\end{equation}
+This follows by expanding the two first differences of the constant requirement; the mixed residual is the same for both solvers, and each right-inverts incidence. Edge-only overlaps may give different tree paths and a nonzero cycle. In the retained test of all 27 offsets, nine nonzero scalar pairs and two parities, 438 cases commute, 24 give four-edge cycles and 24 give six-edge cycles. These counts describe this routing convention and test domain, not a universal distribution.
+
+\begin{theorem}[Restricted routing obstruction]\label{thm:nogo}
+There is no choice of fixed linear incidence right-inverses $R_A$, supported on each patch's internal edges, making every such state lift commute for all parities and scalars on the infinite lattice (or a fully surrounded patch).
+\end{theorem}
+\begin{proof}
+For each internal edge $e$ of a fixed patch $A$, choose another elementary patch meeting $A$ exactly in $e$. At odd parity with independent scalars, commutation requires $R_A\partial e=R_B\partial e$. Their support intersection is only $e$, so both sides must equal $e$. If this holds for every edge, sum around an elementary square: its incidence is zero but its four-edge sum is nonzero, contradicting linearity of $R_A$.
+\end{proof}
+The theorem leaves nonlinear, state-dependent, enlarged or nonlocal solvers open. Even for the chosen tree, measured commutator ranks $0,6,35,100,213,631$ on side lengths $2,3,4,5,6,8$ are below the full cycle dimensions $5,28,81,176,325,833$. We do not extrapolate a general formula or identify the full lift group.
+
+\section{Evidence, sources and reproducibility}\label{sec:evidence}
+CP07--08 and CP12--13 are the technical records. All ranks use exact binary elimination. The old model includes 301 dimension/dependence checks, 4,270 local projection checks and the full 256-sign eight-cell census. The inverse decoder recovers all 256 eight-cell assignments and a retained $12^3$ assignment of 1,728 signs with 144 probes; the arbitrary-size theorem rests on the path induction, not that test size. Among pairs differing at all eight cells, 64 have boundary intersection codimension twelve and 64 have codimension fourteen, disproving a naive sixteen-rule. New-model source equivalence is proved separately from cycle-state invisibility.
+
+Normal-realization duality~\cite{S006}, observability~\cite{S005} and finite-field network recovery~\cite{S007} are relevant prior work. Jekel's scaffold result is not used as an automatic proof of this local transfer, nor are characteristic-excluding network theorems imported into characteristic two. The precise registered inverse and reconnection statements are presented without a literature-priority claim. The common reproducibility supplement preserves all scripts, JSON, prior audit and the E12-01 correction; it gives dependency-aware commands on verified disposable copies. The accepted seventeen-script reproduction is the execution authority, not the PDF build. No new experiments were required to draft these results.
+
+These interfaces are conditional static models. They do not supply a clock, energy, continuous reconnection law, spacetime identification or a Monster symmetry of the global network. In particular normal matching and full matching are distinct mathematical choices, and the reconnected ports are a third choice. Keeping those choices explicit is essential to interpreting the inverse and obstruction theorems.
+\sharedack
+{\small\bibliographystyle{plain}\bibliography{../../shared/references}}
+\end{document}

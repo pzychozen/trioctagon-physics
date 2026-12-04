@@ -10,6 +10,7 @@ scientific UI connect the mathematics to explicit numerical experiments.
 This is **not the TORMENT production memory system**.
 
 - **[SCIENTIFIC DOMAINS](scientific_domains/README.md)** - current core, historical TORMENT and experimental Research Lab ownership and authority.
+- **[MONSTER RESEARCH PAPERS](MONSTER_PUBLICATION/v0.1/README.md)** - four preprints, original research records and a standalone reproducibility supplement; CC BY 4.0 / MIT.
 - **[READ THE RESEARCH](#papers-a-g)** — seven repository publication editions below.
 - **[MATHEMATICAL ATLAS](research/mathematical_atlas/README.md)** — first-principles derivations, exact checks, counterexamples, scope boundaries and open interfaces for the current kernel mathematics.
 - **[USE THE PYTHON KERNEL](#use-the-python-kernel)** — build, install and save a small explicit experiment.

@@ -1,0 +1,48 @@
+{
+  "checkpoint": 1,
+  "run_id": "public_smoke01",
+  "status": "PASS_EXACT_JSON",
+  "environment": {
+    "python": "3.11.15",
+    "platform": "win32",
+    "packages": {
+      "numpy": "2.4.4",
+      "scipy": "1.17.1",
+      "sympy": "1.14.0"
+    }
+  },
+  "command": [
+    "python",
+    "-B",
+    "monster_cube_experiment.py"
+  ],
+  "cwd": "execution",
+  "controls": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "PYTHONUTF8": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0"
+  },
+  "source_sha256": "a4584bae8f778473869c51aa0374583237cc7fdc9840078ce3a7dcdb102cc352",
+  "verified_member_count": 68,
+  "reference_sha256": "682aaba3ca61aadcc6ce787df3ff9a767835787910419da649ce2c6b18333de3",
+  "output_mode": "stdout_json",
+  "started_utc": "2026-12-04T06:08:20.607082+00:00",
+  "exit_code": 0,
+  "seconds": 2.206682899966836,
+  "actual_sha256": "5a5677fd2a8ed0df21145d1ca1642057a0de22547ca7d12cc2711e87537953af",
+  "actual_bytes": 7223,
+  "reference_bytes": 6793,
+  "byte_equal": false,
+  "newline_normalized_equal": true,
+  "exact_json_equal": true,
+  "differences": [],
+  "json_parse_error": null,
+  "changed_execution_files": [],
+  "unexpected_file_changes": [],
+  "stdout_sha256": "5a5677fd2a8ed0df21145d1ca1642057a0de22547ca7d12cc2711e87537953af",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

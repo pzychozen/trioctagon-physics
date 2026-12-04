@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{graphicx,booktabs,longtable,array,tabularx}
+\usepackage{xcolor,enumitem,fancyhdr,xurl}
+\definecolor{ink}{HTML}{164E63}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\usepackage{bookmark}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\setlist{itemsep=2pt,topsep=5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Monster research series}
+\fancyhead[R]{\small v0.1 / preprint}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{certificate}[theorem]{Finite certificate}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\CP}[1]{Checkpoint~#1}
+\newcommand{\suppfile}[1]{\nolinkurl{#1}}
+\newcommand{\reviewnotice}{\begin{center}\small\color{ink}Research preprint, 4 December 2026. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\\Frozen research authority: \texttt{7c9cb402bed5}.\\AI-assisted preparation and targeted GPT review; not human peer reviewed.\end{center}}
+\newcommand{\sharedack}{\section*{Reproduction and companion papers}
+The common reproducibility package supplies the original cumulative checkpoint archive, all seventeen unchanged note/script/result triples, exact input hashes, a portable runner, dependency pins, accepted reproduction summaries, and the manuscript sources and vector figures. From its root, run \texttt{python reproduction/run.py --dry-run all}; for a small scientific reproduction run \texttt{python reproduction/run.py --checkpoint 1 --run-id smoke01}. The runner verifies archive and member hashes, creates a new disposable execution directory, preserves golden JSON and records exact differences. CP01--08 return result JSON on stdout; CP09--17 write their named result file. See \suppfile{REPRODUCIBILITY.md} for tested environment setup and the full checkpoint table. No private review archive is required. Figure generation and PDF compilation are separate from scientific execution.
+
+The versioned series index is \href{https://github.com/pzychozen/trioctagon-physics/blob/monster-publication-v0.1/MONSTER_PUBLICATION/v0.1/README.md}{Monster research series, v0.1}; it links the four companion PDFs and the supplement guide in this distribution. Full citation records for Papers I--IV are included here~\cite{SERIES_I,SERIES_II,SERIES_III,SERIES_IV}, with version and date rather than an unassigned DOI. Paper II is an independent network branch after Paper I's definitions; Paper III supplies Paper IV's classical algebra and registered action. The historical \href{https://github.com/pzychozen/trioctagon-physics/blob/7c9cb402bed50abd5088cc19c65f19d08121e64e/MONSTER_RESEARCH/README.md}{frozen research index} remains the public archival authority.
+\section*{Provenance and AI contributions}
+Hilmir Frímann Halldórsson supplied the geometric motivation and original drawings. Codex and GPT are credited as AI systems: Codex assisted with reproduction, proof and source audits, manuscript preparation and bounded revisions; GPT supplied targeted scientific and manuscript reviews with independent finite-model and reduced-certificate checks. These activities are not independent human peer review. Claude was unavailable and was not a reviewer. Historical conversations and drawings document motivation; the unchanged checkpoint technical records supply the research evidence. No affiliation, funding or ORCID is asserted.}

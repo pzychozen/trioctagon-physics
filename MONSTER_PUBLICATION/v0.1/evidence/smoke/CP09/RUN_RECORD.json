@@ -1,0 +1,50 @@
+{
+  "checkpoint": 9,
+  "run_id": "public_smoke01",
+  "status": "PASS_EXACT_JSON",
+  "environment": {
+    "python": "3.11.15",
+    "platform": "win32",
+    "packages": {
+      "numpy": "2.4.4",
+      "scipy": "1.17.1",
+      "sympy": "1.14.0"
+    }
+  },
+  "command": [
+    "python",
+    "-B",
+    "monster_symmetry_lift_experiment.py"
+  ],
+  "cwd": "execution",
+  "controls": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "PYTHONUTF8": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0"
+  },
+  "source_sha256": "b1ba8ff84e5be6ca989954c866cb1a60d4481e0dbcc8bbb02580200557c284af",
+  "verified_member_count": 68,
+  "reference_sha256": "16d0afb157aba349a3faa48a96cb54f84eadbfb108e4056724be4a9fb47627cb",
+  "output_mode": "result_file",
+  "started_utc": "2026-12-04T06:08:23.725153+00:00",
+  "exit_code": 0,
+  "seconds": 6.111273200018331,
+  "actual_sha256": "9e06f499e67fe27f11bccc372c0709ab958b32e6c8b14fca40ae719873d3513f",
+  "actual_bytes": 115166,
+  "reference_bytes": 108350,
+  "byte_equal": false,
+  "newline_normalized_equal": true,
+  "exact_json_equal": true,
+  "differences": [],
+  "json_parse_error": null,
+  "changed_execution_files": [
+    "monster_symmetry_lift_results.json"
+  ],
+  "unexpected_file_changes": [],
+  "stdout_sha256": "e2ddff8ef70a83f939e9456337b580d6654ee27ba80bff06c2ff9eb2d476ea9f",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,189 @@
+\input{../../shared/common.tex}
+\title{Geometry-Registered Generators and Symmetries of the Griess Algebra\\\large Paper III of the Monster research series}
+\author{Hilmir Frímann Halldórsson\\\small With Codex and GPT (AI research and manuscript assistance)}\date{Version 0.1 / 4 December 2026}
+\begin{document}\maketitle\reviewnotice
+\begin{abstract}
+Starting from a cube registration of the Golay code, we give explicit generators and compatible symmetries of the classical real unital Griess algebra. The 36 edges of an arc graph generate its symmetric-matrix sector; two algebra colours of those edges generate a closed 852-dimensional sector, and one uniform spin seed generates the whole 196,884-dimensional algebra by character projection and Fourier inversion. We distinguish quotient hexacode symmetries, coordinate lifts and coherent spin lifts, including a certified obstruction in a restricted fixed-origin ansatz. A complete sparse translation of classical triality separates geometric 3C rotations from 3A scalar lifts and exhibits mixed 3B elements. An explicit five-factor conjugator identifies one registered scalar lift with triality, with exact verification in both directions on 73 algebra generators. Four nearest-sextet lifts have separately determined lattice, selected-lift and inverse-image orders. All algebra and Monster identifications inherit stated classical theorems; the work does not derive exceptional multiplication from the underlying drawings or native dynamics.
+\end{abstract}\tableofcontents
+
+\section{Scope, gauges and the classical inputs}\label{sec:setup}
+Paper I constructs a formal coordinate set $(j,v)$, $j=0,1,2$, $v\in\F_2^3$, indexed $8j+v$, and registered Golay codes by Turyn's rule. CP04--05 use the earlier affine-moving marked-diagonal code; CP09 onward uses the unmarked positive star/path code $G_+$. The structural multiplication and generation proofs are gauge invariant, but matrices from these registrations cannot be interchanged without their explicit basis dictionaries. We restate the formulas in one chosen hyperbolic gauge, and use the retained CP09--10 gauge for every later numerical label.
+
+The classical construction is Seysen's~\cite{S009}, particularly \S6.1, \S9.3 and the PDF \S10.1, equations (10.1.1)--(10.1.7), printed page 33. The HTML rendering has inconsistent equation labels. We import its identification with the Griess algebra, its triality and subgroup theorems. The original constructions of Conway and FLM are acknowledged~\cite{X_Conway,X_FLM}; selected checked primary restatements, including Höhn--Seysen~\cite{X_HOHN}, support the hypotheses used here. No full original FLM-book inspection is claimed.
+
+Raw lattice coordinates are $v\in\mathbb Z^{24}$; physical lattice vectors are $\lambda=v/\sqrt8$. The congruences are
+\begin{equation}\begin{gathered}v_i\equiv m+2d_i\pmod4,\qquad d\in G_+,\quad m\in\{0,1\},\\\sum_i v_i\equiv4m\pmod8.\end{gathered}\label{eq:lattice}\end{equation}
+Generators are twice each binary code basis word, $4(e_i-e_{23})$, $8e_{23}$ and $(-3,1,\ldots,1)$. Their HNF basis $B$ has $|\det B|=2^{36}=8^{12}$, equal to the index of the congruence lattice. Its Gram matrix $J=B^TB/8$ is even integral and unimodular. The minimum squared norm is four: in the even case a nonzero residue has at least eight entries of magnitude two; zero residue forbids a single magnitude four by the sum condition. In the odd case 24 unit magnitudes violate the sum congruence, so one magnitude three is necessary. The full shell has 196,560 vectors and 98,280 antipodal lines: 552 pair, 48,576 octad and 49,152 odd lines.
+
+\begin{equation}\begin{gathered}\mathcal A=U\oplus V\oplus W,\qquad U=\Sym^2\R^{24},\\V=\Span\{X_r:r\text{ a short line}\},\qquad W=S\otimes\R^{24},\quad\dim S=4096.\end{gathered}\label{eq:sectors}\end{equation}
+The metric is Frobenius on $U$, orthonormal on the $X_r$ and spin bases, and the product metric on $W$. The unit is $I/4$. In basis indexing, the 24 diagonals precede 276 off-diagonals, all short lines, then spin-major tensor coordinates. An off-diagonal $e_ie_j^T+e_je_i^T$ has squared norm two; every other basis element has squared norm one. All operators are columns, with rightmost factor acting first.
+
+\section{The quadratic quotient and six sector products}\label{sec:products}
+On the Leech quotient in lattice-basis coordinates, $q(u)=u^TJu/2\bmod2$ and $B_2(u,v)=u^TJv\bmod2$. Unimodularity makes the polar form nondegenerate. Sum and difference pair lines from the connected geometric graph span a totally singular 12-space. Difference pairs alone have rank eleven; the common class of $8e_i$ supplies the twelfth direction. A dual singular basis is obtained by solving the polar equations and adjusting by the first basis to cancel quadratic and mutual polar values. Thus a quotient label is $r=(a,b)\in\F_2^{12}\oplus\F_2^{12}$ with $q(r)=a\cdot b$.
+
+On spin basis vectors $e_t$, define
+\begin{equation}P(a,b)e_t=(-1)^{b\cdot t}e_{t+a},\quad P(a,b)P(c,d)=(-1)^{b\cdot c}P(a+c,b+d).\label{eq:Pauli}\end{equation}
+The signed operators form the plus-type extraspecial group $Q_x$ of order $2^{25}$, centre $\{\pm I\}$. Every nonidentity projective label has trace zero, so the $4096^2$ matrices are Hilbert--Schmidt orthogonal and span $\operatorname{End}(S)$. This proves irreducibility and faithfulness directly. This associative group is distinct from the nonassociative Parker loop.
+
+Choose one raw representative per short line and its positive Pauli representative; $r=a+4096b$ packs its label. Set
+\begin{equation}F(A)=A+\frac{\tr A}{8}I,\qquad K_r=I-2\lambda_r\lambda_r^T,\qquad\|\lambda_r\|^2=4.\label{eq:FK}\end{equation}
+The five nonzero symmetric trilinear types in the source, contracted with the stated metric, give all six sector products. In the rendered v5 PDF, printed page 33, equation (10.1.6), the row-vector contraction is $\lambda A(\lambda')^T$: the matrix $A$ is present. In our column convention this is $v^TAw$, in addition to $\tr(A)(v\cdot w)/8$, so the corresponding operator is $F(A)=A+\tr(A)I/8$. This is linear in $A$ and has $F(I/4)=I$. No source typographic correction or change to the retained implementation is being made. The independent contraction/unit check agrees with the accepted normalization audit; the right-module-to-column sign conversion is addressed separately in \S\ref{sec:triality}.
+\begin{align}
+A*A'&=2(AA'+A'A),& A*X_r&=(\lambda_r^TA\lambda_r)X_r,\label{eq:UUUV}\\
+X_r^2&=\lambda_r\lambda_r^T,&X_r*X_s&=\begin{cases}(-1)^{b_r\cdot a_s}X_{r+s},&r\ne s,\ r+s\text{ short},\\0,&r\ne s,\ r+s\text{ not short},\end{cases}\label{eq:VV}\\
+A*(e_t\otimes v)&=e_t\otimes F(A)v,&X_r*(e_t\otimes v)&=\tfrac18P(r)e_t\otimes K_rv.\label{eq:UWVW}
+\end{align}
+The $W$--$W$ product has no $W$ component. For $(e_t\otimes v)*(e_s\otimes w)$ its $U$ component and $X_r$ coefficient are respectively
+\begin{equation}\delta_{t,s}\left(\frac{vw^T+wv^T}{2}+\frac{v\cdot w}{8}I\right),\qquad\frac18\langle P(r)e_t,e_s\rangle v^TK_rw.\label{eq:WW}\end{equation}
+The algebra is commutative and nonassociative. Only $U$ is asserted to have the scaled Jordan product. In particular $K_r$ is \emph{not} an orthogonal reflection: its eigenvalues are $-7,1,\ldots,1$, its trace is 16, and $K_r^{-1}=I-(2/7)\lambda_r\lambda_r^T$. E04-01 corrects the historical phrase ``norm-one'' for $\sqrt2(e_i\pm e_j)$: these vectors have squared norm four. The original formulas and code used this correct norm and are unchanged.
+
+For distinct short lines, $r+s$ is short exactly when $|\lambda_r\cdot\lambda_s|=2$. At absolute inner product two an appropriate sum has norm four; at one the quotient is nonsingular. At zero, congruence of the sum to a short vector would make its half-sum and half-difference two nonzero lattice vectors with total squared norm six, contradicting minimum four. The second and fourth moments give $4,600$ neighbours of absolute inner product two, $47,104$ of absolute inner product one and $46,575$ orthogonal lines. CP05 checks 72 complete adjacency rows; the general criterion is the proof just given, not a claim of exhaustive $98,280^2$ pair evaluation.
+For completeness, the registered shell gives the classical readout-frame identity
+\begin{equation}\sum_{\lambda\ {
+m mod}\ \pm1}\tr(A\lambda\lambda^T)\lambda\lambda^T=2520\bigl(\tr(A)I+2A\bigr).\label{eq:readout}\end{equation}
+The raw even moments are $\sum v_i^2=131040$, $\sum v_i^4=483840$ and $\sum v_i^2v_j^2=161280$ for $i\ne j$. Moments with a nonempty odd-exponent support vanish: a support of size two or four has nonzero Golay syndrome, so a code sign change negates its sum. Scaling by $\sqrt8$ proves~\eqref{eq:readout}, with eigenvalues 65,520 on the scalar line and 5,040 on traceless matrices. Thus the full short-line readout determines $A$ exactly. These are classical Leech-shell moment properties checked in the present registration.
+The tensor coefficients are also fixed within the stated source-covariant ansatz. For $A$ acting as $aA+b\tr(A)I$, the source triality on an odd line with raw coordinates $(-3,1,\ldots,1)$ gives the diagonal values $(1+8\delta_{ij})/8$, forcing $a=1,b=1/8$. In the VWW ansatz $pI+q\lambda\lambda^T$, two retained triality comparisons give $1=-4q$ and $1/4=2p$, forcing $q=-1/4,p=1/8$. These comparisons constrain the ansatz after classical triality is supplied; they do not derive the ansatz from geometry.
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{../../figures/III_sectors.pdf}\caption{Sector products and supplied generators. The five nonzero trilinear types are UUU, UVV, VVV, UWW and VWW; their contractions give the six products in \S\ref{sec:products}.}\end{figure}
+
+\section{A local presentation and a global spin seed}\label{sec:generation}
+The outgoing-arc graph has 24 vertices, 36 edges, eight triangles and diameter six. Edges join arcs with the same start or reverse arcs. Write $D_i=e_ie_i^T$ and $A_{ij}=e_ie_j^T+e_je_i^T$. The matrix product gives
+\begin{equation}A_{ij}^2=4(D_i+D_j),\quad A_{ij}*A_{jk}=2A_{ik},\quad D_i=\frac{A_{ij}^2+A_{ik}^2-A_{jk}^2}{8}.\label{eq:paths}\end{equation}
+Connected paths generate every off-diagonal; a triangle supplies diagonals. Hence the 36 edge elements generate all 300 dimensions of $U$. In fact any connected graph on at least three vertices suffices after path propagation creates triangles. A spanning tree is a positive control; removing all reverse-arc connections leaves eight independent triangles and only 48 dimensions. The matrix sector alone cannot characterize the truncated cube uniquely.
+
+There are 552 pair lines $\lambda_{ij}^{\pm}=\sqrt2(e_i\pm e_j)$. In the source-compatible cocode section set $B_{ij}=X_{ij}^- -X_{ij}^+$ and $C_{ij}=X_{ij}^-+X_{ij}^+$. The space
+\begin{equation}\mathcal A_{852}=U\oplus V_{\rm pair},\qquad852=24+3\binom{24}{2}\label{eq:852}\end{equation}
+is closed. Each of the three pair families $L=A,B,C$ obeys the same square and adjacent-path identities~\eqref{eq:paths}, with $D_i*L_{jk}=2(\delta_{ij}+\delta_{ik})L_{jk}$. Cross-family products at the same pair are $A_{ij}*B_{ij}=-4C_{ij}$ and its cyclic variants; different-family unequal pairs vanish. These follow by expansion of~\eqref{eq:VV}, and no $W$ component can arise. Thus two colours on the 36 graph edges generate $\mathcal A_{852}$. Classical triality cycles the three pair families here; spatial rotations merely move their coordinate labels.
+
+\begin{theorem}[Constructive full generation]\label{thm:generate}
+The 72 edge elements in two colours, together with
+\begin{equation}w_0=\left(\sum_{t\in\F_2^{12}}e_t\right)\otimes e_0,\label{eq:seed}\end{equation}
+generate $\mathcal A$ as a real algebra. No minimality is asserted.
+\end{theorem}
+\begin{proof}
+They generate $\mathcal A_{852}$. Twelve selected pair classes span the character Lagrangian. Since $F^{-1}(L)=L-(\tr L)I/32$, take $A_r=F^{-1}(K_r^{-1})$. On $W$, composition of multiplication operators satisfies $8L_{A_r}L_{X_r}=P(0,b_r)\otimes I$. The projectors $(I\pm P(0,b_r))/2$ separate the twelve character bits in the uniform seed, recovering every $e_t\otimes e_0$. The $U$ action supplies every coordinate direction, hence all $W$.
+
+For translation $a$ and spin index $t$ put
+\begin{equation}D_{a,t}=\sum_{i=0}^{23}(e_t\otimes e_i)*(e_{t+a}\otimes e_i)-4\delta_{a,0}I.\label{eq:Dat}\end{equation}
+Equation~\eqref{eq:WW} and $\tr K_r=16$ give $D_{a,t}=2\sum_{b:(a,b)\ {
+m short}}(-1)^{b\cdot t}X_{a,b}$. Character orthogonality yields
+\begin{equation}X_{a,b}=\frac1{8192}\sum_t(-1)^{b\cdot t}D_{a,t}.\label{eq:Fourier}\end{equation}
+Every short-line direction is obtained. This proves equality with $U\oplus V\oplus W$.
+\end{proof}
+The seed has global support on 4,096 spin states and is an added input. A single localized spin basis state generates only $852+24=876$ dimensions: pair characters do not translate it, and equal-spin tensor products return only the pair sector. The theorem uses real linear combinations and repeated multiplication, not physical local propagation. The retained checks verify all 4,096 Fourier translation rows and thirteen direct sparse product witnesses. They do not materialize every intermediate algebra vector. A separate 924-dimensional triality slice consists of the 852 sector and 72 selected odd-line/tensor coordinates; it is an action slice, not substituted for the full algebra.
+\begin{figure}[htbp]\centering\includegraphics[width=.85\linewidth]{../../figures/shared_24_labels.pdf}\caption{Exact 36-edge adjacency supplying the local generators. Two algebra colours on each edge, rather than two different geometric graphs, generate the 852-dimensional sector. The uniform spin seed is additional.}\end{figure}
+
+\section{From quotient symmetries to compatible lifts}\label{sec:lifts}
+On the old six normal ports of $G_+$, the zero-parity code has dimension ten, its constant-port kernel dimension four, and its slope quotient binary dimension six. The parity image is
+\begin{equation}\mathcal P=\{(x,y,z,x,y,z):x+y+z=0\}=\{0,27,45,54\}.\label{eq:parity}
+\end{equation}
+The slope quotient is the hexacode graph of $P+\omega J$ from Paper II. Its additive symbol-monomial automorphisms consist of a six-port permutation and a $\GL(2,2)$ map on each symbol. Projection to any three symbols is bijective by distance four, so an exhaustive search needs only $6!\cdot6^3=155520$ choices on information ports; the remaining local maps are forced. Exactly 2,160 survive, three over each port permutation, half linear and half antilinear over $\F_4$.
+
+A whole-port point permutation must preserve~\eqref{eq:parity}, hence the three opposite pairs. Only 48 port permutations and 144 slope actions qualify. For each, all point permutations with that slope action are affine with twelve binary translation unknowns. Membership of the ten zero-parity basis images gives a rank-ten consistent system; its four solutions all pass the remaining two code-basis tests. Thus exactly 576 coordinate lifts occur, with a four-element translation kernel. Only 24 also preserve the actual 36-edge graph, exactly the proper cube rotations. For example, swapping ports four and five in zero-based ordering has an abstract hexacode lift but sends parity mask 27 to 43 and cannot lift to the full code under the whole-port requirement. Quotient symmetry is weaker than full-code symmetry.
+
+For each retained coordinate generator $O$, the quotient action preserves the pair Lagrangian and has form $S(a,b)=(Aa,Ca+A^{-T}b)$. Quadratic preservation makes $(Ca)\cdot(At)$ alternating symmetric. Choose its quadratic refinement $f$ with no constant or linear terms and define $Te_t=(-1)^{f(t)}e_{At}$. Then
+\begin{equation}TP(a,b)T^{-1}=(-1)^{f(a)}P(S(a,b)).\label{eq:intertwine}
+\end{equation}
+Together with the lattice map this gives
+\begin{equation}A_0\mapsto OA_0O^T,\quad X_r\mapsto\epsilon_rX_{Sr},\quad w\mapsto(T\otimes O)w.\label{eq:lift}
+\end{equation}
+It preserves all five trilinear types: trace and Frobenius covariance handle UUU; lattice outer products and squared signs handle UVV; signed Pauli multiplication handles VVV; orthogonality and trace handle UWW;~\eqref{eq:intertwine} and $OK_rO^T=K_{Sr}$ handle VWW. This is a universal structural argument, conditional on the classical product, not extrapolation from sampled triples.
+
+Individual lifts need not form a copy of the 576-group $Q$. A breadth-first section of its six generators has 3,456 Schreier edges. The section defects, checked on all 4,096 spin states each, are linear characters spanning rank eleven. By Schreier's lemma the chosen lift group $H_0$ has exact order $576\cdot2^{11}=1179648$. Its action is faithful through $U$ and $W$.
+
+\begin{certificate}[Restricted coherence obstruction]\label{cert:coherence}
+Allow twelve linear phase corrections on each of six fixed-$e_0$ signed-monomial generating lifts. The 41,472 edge equations in 72 unknowns have coefficient rank 57 and are inconsistent. The retained 34-row certificate XORs to zero coefficients and right-hand side one.
+\end{certificate}
+This rules out coherence within that fixed-origin ansatz. It does not prove nonsplitting for all lifts with spin translations or for the outer extension in Paper IV. The exact row masks, not just the word ``inconsistent'', are in CP09's JSON and the manuscript evidence map.
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{../../figures/III_lift_chain.pdf}\caption{Different action domains through the lift construction. The last group is generated by the six selected spin lifts and contains the eleven-dimensional section-defect kernel.}\end{figure}
+
+\section{Triality: complete dictionary, traces and negative controls}\label{sec:triality}
+The source's Parker representatives are translated into the CP09 Pauli gauge before applying its triality formulas. Choose a code basis beginning with $\Omega=\one$ and a cubic factor set $\theta$ for $q(d)=\wt(d)/4\bmod2$. The source cocode generators are the positive Pauli lifts of raw $1-4e_i$. The code representatives obey
+\begin{equation}x_dx_e=x^{\theta(d,e)}x_{d+e}x_{d\cap e},\label{eq:Parkerrelation}
+\end{equation}
+where the intersection is a cocode element and $x$ is the central sign. CP10 checks all $2^{24}$ ordered codeword pairs, plus all 552 pair dictionary entries. Its source spin origins are $e_0,e_2$, and the source $d^\pm$ states are $P(x_d)e_{\rm origin}$, using one representative of each complementary pair. There are $2\cdot2048$ distinct signed spin lines.
+
+The source uses a right-module convention. In our homomorphic columns the correct state is $P(x_d)e_{\rm origin}$, not $P(x_d^{-1})e_{\rm origin}$. The latter adds a wrong $(-1)^{q(d)}$ in both spin families. It passes order and metric tests but reverses a nonzero VWW coefficient: at basis indices $(87891,119364,192060)$ the original coefficient times 32 is 3; with transformation numerators scaled by eight the correct value is 1536 and the wrong one is $-1536$. This preserved rejection demonstrates why trace alone is insufficient.
+
+The full classical triality $\tau$ is then specified by the following disjoint blocks, translating Seysen's equations (8.1.1)--(8.1.4)~\cite{S009}.
+\begin{enumerate}
+\item Fix all 24 diagonals. On each $(A_{ij},X_{ij}^-,X_{ij}^+)$, the images are $X_{ij}^- -X_{ij}^+$, $(A_{ij}+X_{ij}^-+X_{ij}^+)/2$, and $(A_{ij}-X_{ij}^--X_{ij}^+)/2$.
+\item The odd-line and tensor families form 49,152 signed 3-cycles, in source notation $X^+_{d\cdot i}$, $(-1)^{d_i}d^-\otimes i$, $\bar d^+\otimes i$. The bar carries the square sign $q(d)$, distinct from the module-convention correction above.
+\item On an octad $O$, index its 64 even subsets modulo complement by $\delta$. The signed label is $x_\Omega^{|\delta|/2}x_Ox_\delta$, with sign $s_\delta$ relative to the positive Pauli basis. The block entries are
+\begin{equation}\tau_{\epsilon,\delta}=\frac{s_\epsilon s_\delta}{8}(-1)^{|\epsilon|/2+|\epsilon\cap\delta|}.\label{eq:octad}\end{equation}
+\end{enumerate}
+\begin{center}\begin{tabular}{lrr}\toprule Block family&Dimension&Trace\\\midrule
+Diagonals&24&24\\Pair blocks&828&0\\Odd-line/tensor cycles&147,456&0\\759 octad Fourier blocks&48,576&759\\\midrule Total&196,884&783\\\bottomrule\end{tabular}\end{center}
+The exact metric and cube identities are checked on every small column and each octad block. The product covariance test covers 183 selected triples, 147 nonzero and 36 zero, including three dense $64^3$ evaluations. Universal covariance uses the classical theorem and the complete dictionary; the selected test is not a full triple enumeration.
+
+Removing the identity line gives $\chi_{196883}(\tau)=782$. Gannon's Table 7.2~\cite{S027}, printed page 405, separates order-three classes by $782,53,-1$ for 3A,3B,3C. The 80 order-three coordinate elements in $Q$, corrected to order three in the spin lift, have the following census:
+\begin{center}\begin{tabular}{rrrrrrr}\toprule Count&Fixed coordinates&Fixed spin states&$\tr U$&$\tr V$&$\tr W$&$\chi$\\\midrule
+72&0&16&0&0&0&$-1$\\8&6&64&21&378&384&782\\\bottomrule\end{tabular}\end{center}
+All eight spatial order-three rotations lie in the first row, class 3C. The eight second-row elements lift the two internal hexacode scalars. They are class 3A, but are neither the incoming three-symbol transfer nor literally $\tau$.
+
+All six generators of $H_0$ commute with $\tau$ on the complete representation. Since $H_0$ preserves $U$ and $\tau$ mixes it with $V$, their intersection is trivial and $\langle H_0,\tau\rangle=H_0\times C_3$ of order 3,538,944. For a scalar lift $g$, $\langle g,\tau\rangle=C_3^2$. Its four pure nonidentity elements are 3A and its four mixed elements are 3B: invariant-octad Fourier sums give $6+15(4)+6(-2)-1=53$. Its nontrivial-module joint eigenspaces have dimensions 22,247 for the simultaneous fixed space, 21,951 for each of four exactly-one-nontrivial eigenpairs, and 21,708 for each of four remaining pairs. These sum to 196,883. The full order-three census in $H_0$ is 512 of 3A and 18,432 of 3C; in the direct product it is 514 of 3A, 1,024 of 3B and 55,296 of 3C. This is not a complete character table.
+
+\section{An explicit conjugator and what certifies it}\label{sec:conjugator}
+Let $F=\{1,x,y,z\}$ be the classical four-group, with $x$ the central sign of $Q_x$ and $z$ the positive $x_\Omega$ of label 12288. The retained scalar $g$ centralizes $F$, while $\tau$ cycles its nonidentity elements. A conjugator cannot lie in $N_M(F)$, since the induced $S_3$ action would conjugate the identity to a 3-cycle. It cannot lie in $C_M(x)$ either.
+
+The target $g$ is the exact CP10 scalar lift with coordinate permutation
+\begin{center}\small\texttt{0,3,6,5,2,1,4,7,9,13,15,11,12,8,10,14,19,16,18,17,22,21,23,20}.\end{center}
+Its complete spin phase and permutation arrays are retained. Define $\xi$ using sextet masks $(15,240,1605888,2376192,4334592,8460288)$ and transversal 4458769. On each tetrad its lattice matrix is $D(2I_4-J_4)/2$, negating the transversal row. The compatible spin lift is built by projecting onto the $+1$ eigenspace of the transformed twelve $Z$ generators and then applying the transformed $X$ generators. The retained primitive origin has sixteen entries $\pm1$, normalized by four; it fixes the gauge. We assert order three for its lattice matrix, not automatically for the full chosen $\xi$.
+
+The exact signed relation $[\tau,\xi z\xi^{-1}]=1$ puts $h_0\tau h_0^{-1}$ in $C_M(x)$ for $h_0=\tau\xi^{-1}$. Its recovered lattice matrix is $O_\xi^{-1}$, verified on all 300 $U$ basis elements. The wrong order $\tau\xi$ produces a nonzero $V$ coefficient on a tested off-diagonal and is retained as a negative control. A central-sign flip also fails, at triality entry $(49428,98581)$.
+
+For a second lattice map $A_L$, use sextet masks $(51,204,1589760,2392320,4331520,8463360)$ and transversal 2165253 with the same signed half-Hadamard rule. Then $A_L^{-1}O_\xi^{-1}A_L$ is a signed permutation. Its destination sign mask 2611239 is removed by $D_w$ with $w=13011769$. The Mathieu permutation
+\begin{center}\small\texttt{2,5,4,3,6,1,0,7,19,22,11,9,14,12,17,20,8,10,16,21,18,23,13,15}\end{center}
+is denoted $m$; set $B_L=mD_w$. Exact multiplication gives $B_LA_L^{-1}O_\xi^{-1}A_LB_L^{-1}=O_g$. Its compatible Griess lifts are $a,b$, in the same Pauli-origin construction and retained gauge. Lattice equality alone leaves an extraspecial defect. For $h=ba^{-1}\tau\xi^{-1}$, the measured defect is
+\begin{equation}(h\tau h^{-1})g^{-1}=-P(919,2770),\label{eq:defect}\end{equation}
+packed label 11346839. The binary equation $(I+S_g)q=11346839$ has rank twelve; the selected positive solution is $q=P(120,0)$. Its actual signed commutator with $g$ has the required negative sign, not merely the required quotient label.
+
+\begin{theorem}[Specified conjugacy]\label{thm:conjugacy}
+Under the inherited classical automorphism identification and the stated gauges,
+\begin{equation}c=q^{-1}ba^{-1}\tau\xi^{-1},\qquad c\tau c^{-1}=g.\label{eq:c}\end{equation}
+\end{theorem}
+\begin{proof}
+The lattice alignment and~\eqref{eq:defect}, including its central sign, give $h\tau h^{-1}=qgq^{-1}$, which yields~\eqref{eq:c}. Independently, the retained verifier evaluates both $c\tau c^{-1}=g$ and $c^{-1}gc=\tau$ on the 72 two-colour edges and uniform spin seed of Theorem~\ref{thm:generate}. Exact sparse rational outputs agree in every coordinate. The maps are algebra automorphisms by the classical triality theorem and the structural covariance proof of~\eqref{eq:lift}. Algebra homomorphisms agreeing on these generators agree everywhere.
+\end{proof}
+The factors $a,b$ are explicit actions, not expanded words in the previous 33-generator set. The factor count is not minimal. E11-01 clarifies provenance: CP11 records its source hash at the end; this alone was not a pre-execution integrity gate. The accepted disposable reproduction added that gate. No historical script is edited to disguise the distinction.
+
+\section{Nearest-sextet lifts and the three-block obstruction}\label{sec:nearest}
+For each of the four body diagonals represented by $u=0,1,2,3$, put $M_u=D_u(2I-J)/2$ on $S(u)$ and its opposite star, and $O_u=I_3\otimes M_u$. The transversal consists of the two star centres in each channel. Paper I proves nearest membership cost six. All four maps preserve the lattice, verified by integral determinant-one $B^{-1}O_uB$ and all 98,280 short-line images; rotations conjugate their lattice matrices transitively. They commute with $L_3\otimes I_8$ but $[M_u,A_{\rm cube}]$ has rank four. A real half-integral matrix cannot be naively reduced modulo two to identify it with the native stencil.
+
+Construct a positive-generator spin intertwiner $T_u$ as above. Its cubes have signed packed labels
+\[
+(2359296,0),\ (11407360,1),\ (4718592,1),\ (16721920,1).
+\]
+The naive lifts therefore do not have order three. Correct by $S_u=T_u^4$; then $S_u^3=I$ and its lattice operator remains $O_u$. The stored origin column and signed generator images uniquely reconstruct the selected representative. All four have $\tr O_u=6$, $\tr S_u=64$, signed short-line trace 378, and $\chi=21+378+384-1=782$, hence class 3A.
+
+The four lattice matrices generate exactly 96 elements, of shape $2_+^{1+4}:3$. The order histogram is $1:1,2:19,3:32,4:12,6:32$; the order-32 normal subgroup has centre $\{\pm I\}$, elementary abelian quotient and plus type. For the selected spin lifts, 289 non-tree Schreier defects span an invariant 13-dimensional Pauli-label space. Two retained labels, 1019272 and 5478966, have nonzero polar pairing, so their commutator supplies scalar $-I$ in spin space. The actual pair group has order $96\cdot2^{13}\cdot2=1572864$. Its section above lattice $-I$ has Pauli label 719141 outside the defect kernel, so the simultaneous pair $(-I,-I)$ is absent. Thus its Griess image has the same order.
+\begin{center}\small\begin{tabular}{lrrr}\toprule Lattice generators&$\mathrm{Co}_0$&$\mathrm{Co}_1$&With all $Q_x$\\\midrule
+Four nearest maps&96&48&1,610,612,736\\Also proper cube rotations&576&288&9,663,676,416\\Coordinate group alone&576&576&19,327,352,832\\Nearest maps and coordinate group&14,155,776&7,077,888&237,494,511,599,616\\\bottomrule\end{tabular}\end{center}
+The last column is the \emph{full inverse image} after adjoining $Q_x$, not the group of the four selected lifts. Lattice orders use a faithful action on 720 spanning roots; that faithfulness does not extend automatically to full Griess operators.
+
+Let $E_j$ project onto the three axis octads and $e_j=E_j/4$. Then $e_i*e_j=\delta_{ij}e_i$ and $\sum e_j=I/4$. All nearest maps, coordinate lifts, extraspecial actions and triality preserve their unordered set. The two-dimensional traceless span is a nonzero proper invariant space in the irreducible 196,883-dimensional Monster module. Thus these operations generate a proper subgroup, even with all $Q_x$ and $\tau$ adjoined. Paper IV identifies the three 156-dimensional local algebras and the full stabilizer using additional classical premises.
+
+For completeness, CP10 already supplied a frame-breaking coordinate permutation
+\begin{center}\small\texttt{0,1,2,18,4,17,20,16,8,9,10,22,12,19,21,23,7,5,3,13,6,14,11,15}.\end{center}
+It arises as a translation on the affine sixteen-point complement of octad 5911. With $Q$, a stabilizer chain has orbit sizes $24,23,22,21,20,16,3$, giving all $M_{24}$ of order 244,823,040. The six coordinate lifts, 24 Pauli generators, triality, this permutation lift and $\xi$ are 33 specified generators of the Monster \emph{conditional} on the classical normalizer presentation and maximality statements. Here are the normalizer and witness steps explicitly. Seysen's \S\S5.2--5.3 presentation gives the projection of the four-group normalizer $N_0$ onto $M_{24}$; its kernel is generated by the $x$-, $y$- and $z$-code/cocode elements together with $\tau$. The triality conjugates of $Q_x$ supply $Q_y,Q_z$, and an odd-cocode involution with $\tau$ supplies the $S_3$ action. Thus $Q_x$ and $\tau$ supply the whole projection kernel. The verified full $M_{24}$ projection then gives all $N_0$, not merely a subgroup with that quotient. The compatible lifts use the central-quotient fibre-product premises in Seysen's \S\S9.2--9.3~\cite{S009}.
+
+The distinguished quotient label of $z=x_\Omega$ is 12288. The retained $\xi$ sends it to 8241152 while fixing the central $x$. This nonzero changed quotient label is neither the label of $x$ nor that of $y,z$, so $\xi$ does not normalize $F=\{1,x,y,z\}$. For the four corrected nearest lifts in order $u=0,1,2,3$, CP14's retained signed images of $x_\Omega$ are
+\[
+(1298432,0),\quad(11341824,0),\quad(11931648,0),\quad(577536,0).
+\]
+Each label is nonzero and differs from 12288; these lifts likewise centralize $x$ and leave the four-group normalizer. These are the saved \suppfile{lifts[*].xOmega_image} witnesses, not newly generated tests.
+
+Finally $N_{x0}$ is maximal in $G_{x0}$ and $G_{x0}$ is maximal in the Monster, as in Seysen's introduction and \S9.3. We have $N_{x0}\subset N_0$, $\xi\in G_{x0}\mathbin{\backslash} N_{x0}$, and $\tau\in N_0\mathbin{\backslash} G_{x0}$. Adjoining $\xi$ first gives $G_{x0}$ and then, with $\tau$, the full Monster. The same argument applies to each nearest lift, retaining the frame-breaking Mathieu generator. This is conditional on the cited classical presentation, fibre-product realization and maximality theorems; it neither enumerates the Monster nor reproves its construction.
+
+\section{Verification boundaries and reproducibility}\label{sec:evidence}
+The full product rules, algebra-generation argument and covariance proof are universal statements under imported classical premises. Different retained checks have different coverage: CP05 examines 72 adjacency rows; CP10 examines 183 trilinear triples; CP14 examines 100 selected nonzero VVV coefficients. CP11's 73-generator equality is sufficient on the entire algebra because generation and homomorphism hypotheses are proved, not because 73 is a large sample. All actual dictionaries, permutations, phases, HNF bases and witness masks remain in the shared original JSON and scripts; the claim map supplies exact field paths.
+
+The accepted A2 reproduction ran all seventeen checkpoints from byte-verified disposable inputs. The later external comparison installed \texttt{mmgroup} 1.0.8 and obtained 231 passing upstream non-slow tests, 27 deselected and two warnings. Invariant checks agree, but no coefficient-by-coefficient CP11 conjugator or CP17 phase-kernel adapter was completed. GPT accepted that fallback for drafting. The package retains the import workaround and helper-count discrepancy in the comparison report. It does not redistribute \texttt{mmgroup} code or wheels while its recorded licence metadata discrepancy remains unresolved. These are limits of interoperability, not grounds to claim an independent full-basis verification.
+
+The four known group structures, the Griess product, triality and maximality are classical. The supplied registration, witness chain and controls are offered for review without a priority assertion. The drawings and native triad operator do not force the adopted code, hyperbolic gauge, spin seed, multiplication or group extension. No continuous native dynamics, quantum implementation or physical explanation is established here.
+\appendix
+\section{The explicit fixed-origin contradiction certificate}\label{app:certificate}
+The following is a direct transcription of the 34 retained rows of the 72-variable binary correction system in Certificate~\ref{cert:coherence}. Column masks pack the 72 correction coefficients least-significant bit first. Their XOR is zero and the right-hand sides XOR to one. The complete row provenance (generator, section permutation and input bit) is retained at \suppfile{monster_symmetry_lift_results.json}, key \suppfile{section_coherence.explicit_inconsistency_certificate}. This short certificate proves inconsistency once those rows have been derived from the displayed section equations; it is not a claim about a larger lift ansatz.
+\input{../../shared/phase_obstruction_table.tex}
+\sharedack
+{\small\bibliographystyle{plain}\bibliography{../../shared/references}}
+\end{document}

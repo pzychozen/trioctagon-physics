@@ -1,0 +1,438 @@
+{
+  "status": "PASS_PUBLIC_ONLY_ROUTE",
+  "environment": {
+    "python": "3.11.15",
+    "platform": "win32",
+    "packages": {
+      "numpy": "2.4.4",
+      "scipy": "1.17.1",
+      "sympy": "1.14.0"
+    }
+  },
+  "clean_venv": true,
+  "requirements_file": "reproduction/requirements.txt",
+  "requirements_sha256": "a82ae42ee55f2ed2f0ca5ce49a01858e0f59e1fe070083d0052864dae63e01cd",
+  "runner_sha256": "88a273cd424e15a2615597ac7927edc95b0b71b863a1c7416a762455f2b81456",
+  "configuration_sha256": "ca36cbc72a53f5bae4d622816e1a0f8c6ad35b245d5e662fd27f529652acbea7",
+  "public_input_only": true,
+  "private_archive_required": false,
+  "network_during_execution": false,
+  "installation_note": "Initial clean-venv pip lacked the host trust roots. Retried with certificate bundle from the host trusted ROOT/CA stores plus certifi; TLS verification remained enabled. No certificate bundle is redistributed. All pinned wheels then installed successfully.",
+  "dry_run": {
+    "status": "PASS",
+    "verified_archive_sha256": "55611fb5243558a3381ba21b08fe747cec9f1cd52ba14b42987b7c4abf544c83",
+    "verified_members": 68,
+    "environment": {
+      "python": "3.11.15",
+      "platform": "win32",
+      "packages": {
+        "numpy": "2.4.4",
+        "scipy": "1.17.1",
+        "sympy": "1.14.0"
+      }
+    },
+    "checkpoints": [
+      {
+        "checkpoint": 1,
+        "script": "monster_cube_experiment.py",
+        "result": "monster_cube_results.json",
+        "output_mode": "stdout_json",
+        "command": [
+          "python",
+          "-B",
+          "monster_cube_experiment.py"
+        ],
+        "source_dependencies_compiled": [
+          "monster_cube_experiment.py"
+        ],
+        "literal_file_dependencies": [
+          "monster_cube_experiment.py",
+          "monster_cube_results.json"
+        ],
+        "status": "PASS_STATIC_DEPENDENCY_COMMAND_CHECK",
+        "research_code_executed": false
+      },
+      {
+        "checkpoint": 2,
+        "script": "monster_spherical_experiment.py",
+        "result": "monster_spherical_results.json",
+        "output_mode": "stdout_json",
+        "command": [
+          "python",
+          "-B",
+          "monster_spherical_experiment.py"
+        ],
+        "source_dependencies_compiled": [
+          "monster_spherical_experiment.py"
+        ],
+        "literal_file_dependencies": [
+          "monster_spherical_experiment.py",
+          "monster_spherical_results.json"
+        ],
+        "status": "PASS_STATIC_DEPENDENCY_COMMAND_CHECK",
+        "research_code_executed": false
+      },
+      {
+        "checkpoint": 3,
+        "script": "monster_multiplication_experiment.py",
+        "result": "monster_multiplication_results.json",
+        "output_mode": "stdout_json",
+        "command": [
+          "python",
+          "-B",
+          "monster_multiplication_experiment.py"
+        ],
+        "source_dependencies_compiled": [
+          "monster_multiplication_experiment.py"
+        ],
+        "literal_file_dependencies": [
+          "monster_multiplication_experiment.py",
+          "monster_multiplication_results.json",
+          "monster_spherical_results.json"
+        ],
+        "status": "PASS_STATIC_DEPENDENCY_COMMAND_CHECK",
+        "research_code_executed": false
+      },
+      {
+        "checkpoint": 4,
+        "script": "monster_griess_experiment.py",
+        "result": "monster_griess_results.json",
+        "output_mode": "stdout_json",
+        "command": [
+          "python",
+          "-B",
+          "monster_griess_experiment.py"
+        ],
+        "source_dependencies_compiled": [
+          "monster_griess_experiment.py"
+        ],
+        "literal_file_dependencies": [
+          "monster_cube_results.json",
+          "monster_griess_experiment.py",
+          "monster_griess_results.json"
+        ],
+        "status": "PASS_STATIC_DEPENDENCY_COMMAND_CHECK",
+        "research_code_executed": false
+      },
+      {
+        "checkpoint": 5,
+        "script": "monster_extraspecial_experiment.py",
+        "result": "monster_extraspecial_results.json",
+        "output_mode": "stdout_json",
+        "command": [
+          "python",
+          "-B",
+          "monster_extraspecial_experiment.py"
+        ],
+        "source_dependencies_compiled": [
+          "monster_extraspecial_experiment.py"
+        ],
+        "literal_file_dependencies": [
+          "monster_cube_results.json"
+        ],
+        "status": "PASS_STATIC_DEPENDENCY_COMMAND_CHECK",
+        "research_code_executed": false
+      },
+      {
+        "checkpoint": 6,
+        "script": "monster_selection_experiment.py",
+        "result": "monster_selection_results.json",
+        "output_mode": "stdout_json",
+        "command": [
+          "python",
+          "-B",
+          "monster_selection_experiment.py"
+        ],
+        "source_dependencies_compiled": [
+          "monster_selection_experiment.py"
+        ],
+        "literal_file_dependencies": [
+          "monster_cube_results.json",
+          "monster_selection_experiment.py",
+          "monster_selection_results.json"
+        ],
+        "status": "PASS_STATIC_DEPENDENCY_COMMAND_CHECK",
+        "research_code_executed": false
+      },
+      {
+        "checkpoint": 7,
+        "script": "monster_gluing_experiment.py",
+        "result": "monster_gluing_results.json",
+        "output_mode": "stdout_json",
+        "command": [
+          "python",
+          "-B",
+          "monster_gluing_experiment.py"
+        ],
+        "source_dependencies_compiled": [
+          "monster_gluing_experiment.py"
+        ],
+        "literal_file_dependencies": [
+          "monster_gluing_experiment.py",
+          "monster_selection_results.json"
+        ],
+        "status": "PASS_STATIC_DEPENDENCY_COMMAND_CHECK",
+        "research_code_executed": false
+      },
+      {
+        "checkpoint": 8,
+        "script": "monster_boundary_inverse_experiment.py",
+        "result": "monster_boundary_inverse_results.json",
+        "output_mode": "stdout_json",
+        "command": [
+          "python",
+          "-B",
+          "monster_boundary_inverse_experiment.py"
+        ],
+        "source_dependencies_compiled": [
+          "monster_boundary_inverse_experiment.py"
+        ],
+        "literal_file_dependencies": [
+          "monster_gluing_results.json",
+          "monster_selection_results.json"
+        ],
+        "status": "PASS_STATIC_DEPENDENCY_COMMAND_CHECK",
+        "research_code_executed": false
+      },
+      {
+        "checkpoint": 9,
+        "script": "monster_symmetry_lift_experiment.py",
+        "result": "monster_symmetry_lift_results.json",
+        "output_mode": "result_file",
+        "command": [
+          "python",
+          "-B",
+          "monster_symmetry_lift_experiment.py"
+        ],
+        "source_dependencies_compiled": [
+          "monster_symmetry_lift_experiment.py"
+        ],
+        "literal_file_dependencies": [
+          "monster_gluing_results.json",
+          "monster_symmetry_lift_results.json"
+        ],
+        "status": "PASS_STATIC_DEPENDENCY_COMMAND_CHECK",
+        "research_code_executed": false
+      },
+      {
+        "checkpoint": 10,
+        "script": "monster_triality_experiment.py",
+        "result": "monster_triality_results.json",
+        "output_mode": "result_file",
+        "command": [
+          "python",
+          "-B",
+          "monster_triality_experiment.py"
+        ],
+        "source_dependencies_compiled": [
+          "monster_triality_experiment.py"
+        ],
+        "literal_file_dependencies": [
+          "monster_gluing_results.json",
+          "monster_symmetry_lift_results.json",
+          "monster_triality_results.json"
+        ],
+        "status": "PASS_STATIC_DEPENDENCY_COMMAND_CHECK",
+        "research_code_executed": false
+      },
+      {
+        "checkpoint": 11,
+        "script": "monster_conjugacy_experiment.py",
+        "result": "monster_conjugacy_results.json",
+        "output_mode": "result_file",
+        "command": [
+          "python",
+          "-B",
+          "monster_conjugacy_experiment.py"
+        ],
+        "source_dependencies_compiled": [
+          "monster_conjugacy_experiment.py",
+          "monster_triality_experiment.py"
+        ],
+        "literal_file_dependencies": [
+          "monster_conjugacy_results.json",
+          "monster_gluing_results.json",
+          "monster_selection_results.json",
+          "monster_symmetry_lift_results.json",
+          "monster_triality_experiment.py",
+          "monster_triality_results.json"
+        ],
+        "status": "PASS_STATIC_DEPENDENCY_COMMAND_CHECK",
+        "research_code_executed": false
+      },
+      {
+        "checkpoint": 12,
+        "script": "monster_reconnection_experiment.py",
+        "result": "monster_reconnection_results.json",
+        "output_mode": "result_file",
+        "command": [
+          "python",
+          "-B",
+          "monster_reconnection_experiment.py"
+        ],
+        "source_dependencies_compiled": [
+          "monster_reconnection_experiment.py"
+        ],
+        "literal_file_dependencies": [
+          "monster_boundary_inverse_results.json",
+          "monster_conjugacy_results.json",
+          "monster_gluing_results.json",
+          "monster_reconnection_results.json",
+          "monster_selection_results.json",
+          "monster_symmetry_lift_results.json"
+        ],
+        "status": "PASS_STATIC_DEPENDENCY_COMMAND_CHECK",
+        "research_code_executed": false
+      },
+      {
+        "checkpoint": 13,
+        "script": "monster_local_rewiring_experiment.py",
+        "result": "monster_local_rewiring_results.json",
+        "output_mode": "result_file",
+        "command": [
+          "python",
+          "-B",
+          "monster_local_rewiring_experiment.py"
+        ],
+        "source_dependencies_compiled": [
+          "monster_local_rewiring_experiment.py"
+        ],
+        "literal_file_dependencies": [
+          "monster_boundary_inverse_results.json",
+          "monster_gluing_results.json",
+          "monster_local_rewiring_results.json",
+          "monster_reconnection_results.json"
+        ],
+        "status": "PASS_STATIC_DEPENDENCY_COMMAND_CHECK",
+        "research_code_executed": false
+      },
+      {
+        "checkpoint": 14,
+        "script": "monster_nearest_lift_experiment.py",
+        "result": "monster_nearest_lift_results.json",
+        "output_mode": "result_file",
+        "command": [
+          "python",
+          "-B",
+          "monster_nearest_lift_experiment.py"
+        ],
+        "source_dependencies_compiled": [
+          "monster_nearest_lift_experiment.py"
+        ],
+        "literal_file_dependencies": [
+          "monster_nearest_lift_results.json",
+          "monster_reconnection_results.json",
+          "monster_symmetry_lift_results.json",
+          "monster_triality_results.json"
+        ],
+        "status": "PASS_STATIC_DEPENDENCY_COMMAND_CHECK",
+        "research_code_executed": false
+      },
+      {
+        "checkpoint": 15,
+        "script": "monster_frame_order_experiment.py",
+        "result": "monster_frame_order_results.json",
+        "output_mode": "result_file",
+        "command": [
+          "python",
+          "-B",
+          "monster_frame_order_experiment.py"
+        ],
+        "source_dependencies_compiled": [
+          "monster_frame_order_experiment.py"
+        ],
+        "literal_file_dependencies": [
+          "monster_frame_order_results.json",
+          "monster_nearest_lift_results.json",
+          "monster_reconnection_results.json",
+          "monster_symmetry_lift_results.json",
+          "monster_triality_results.json"
+        ],
+        "status": "PASS_STATIC_DEPENDENCY_COMMAND_CHECK",
+        "research_code_executed": false
+      },
+      {
+        "checkpoint": 16,
+        "script": "monster_shimakura_experiment.py",
+        "result": "monster_shimakura_results.json",
+        "output_mode": "result_file",
+        "command": [
+          "python",
+          "-B",
+          "monster_shimakura_experiment.py"
+        ],
+        "source_dependencies_compiled": [
+          "monster_frame_order_experiment.py",
+          "monster_shimakura_experiment.py"
+        ],
+        "literal_file_dependencies": [
+          "monster_frame_order_experiment.py",
+          "monster_frame_order_results.json",
+          "monster_nearest_lift_results.json",
+          "monster_reconnection_results.json",
+          "monster_shimakura_results.json",
+          "monster_symmetry_lift_results.json",
+          "monster_triality_results.json"
+        ],
+        "status": "PASS_STATIC_DEPENDENCY_COMMAND_CHECK",
+        "research_code_executed": false
+      },
+      {
+        "checkpoint": 17,
+        "script": "monster_phase_kernel_experiment.py",
+        "result": "monster_phase_kernel_results.json",
+        "output_mode": "result_file",
+        "command": [
+          "python",
+          "-B",
+          "monster_phase_kernel_experiment.py"
+        ],
+        "source_dependencies_compiled": [
+          "monster_frame_order_experiment.py",
+          "monster_phase_kernel_experiment.py",
+          "monster_triality_experiment.py"
+        ],
+        "literal_file_dependencies": [
+          "monster_frame_order_experiment.py",
+          "monster_frame_order_results.json",
+          "monster_gluing_results.json",
+          "monster_nearest_lift_results.json",
+          "monster_phase_kernel_results.json",
+          "monster_reconnection_results.json",
+          "monster_shimakura_results.json",
+          "monster_symmetry_lift_results.json",
+          "monster_triality_experiment.py",
+          "monster_triality_results.json"
+        ],
+        "status": "PASS_STATIC_DEPENDENCY_COMMAND_CHECK",
+        "research_code_executed": false
+      }
+    ],
+    "scope": "Static parsing/compilation and input/dependency checks, not scientific execution"
+  },
+  "scientific_smoke": [
+    {
+      "checkpoint": 1,
+      "source_sha256": "a4584bae8f778473869c51aa0374583237cc7fdc9840078ce3a7dcdb102cc352",
+      "reference_sha256": "682aaba3ca61aadcc6ce787df3ff9a767835787910419da649ce2c6b18333de3",
+      "actual_sha256": "5a5677fd2a8ed0df21145d1ca1642057a0de22547ca7d12cc2711e87537953af",
+      "status": "PASS_EXACT_JSON",
+      "exit_code": 0,
+      "exact_json_equal": true,
+      "newline_normalized_equal": true,
+      "unexpected_file_changes": []
+    },
+    {
+      "checkpoint": 9,
+      "source_sha256": "b1ba8ff84e5be6ca989954c866cb1a60d4481e0dbcc8bbb02580200557c284af",
+      "reference_sha256": "16d0afb157aba349a3faa48a96cb54f84eadbfb108e4056724be4a9fb47627cb",
+      "actual_sha256": "9e06f499e67fe27f11bccc372c0709ab958b32e6c8b14fca40ae719873d3513f",
+      "status": "PASS_EXACT_JSON",
+      "exit_code": 0,
+      "exact_json_equal": true,
+      "newline_normalized_equal": true,
+      "unexpected_file_changes": []
+    }
+  ],
+  "full_research_rerun": false
+}

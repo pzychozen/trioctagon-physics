@@ -1,0 +1,161 @@
+\input{../../shared/common.tex}
+\title{Chiral Cube Realizations of the Golay Code and Parker Loop\\\large Paper I of the Monster research series}
+\author{Hilmir Frímann Halldórsson\\\small With Codex and GPT (AI research and manuscript assistance)}
+\date{Version 0.1 / 4 December 2026}
+\begin{document}
+\maketitle\reviewnotice
+\begin{abstract}
+We register classical binary codes and code-loop multiplication on the 24 face--vertex incidences of an oriented cube. An initial affine Hamming code has eight complementary realizations indexed by a body diagonal and a handedness. A subsequent unmarked construction uses all vertex stars and all shortest antipodal paths of one sign. We derive the Turyn extension from stated coding constraints, recover its moving sector from a binary tensor operator, and give a conditional classification under a prescribed channel cycle and cube action. The two final registrations admit all proper cube rotations and exchange under reflection. The standard cubic weight form supplies an explicit Parker-loop factor set and a precise obstruction to independent vertexwise binary signs. Finally, a coset argument identifies exactly four nearest genuine sextets to the original six-port partition. These are registered realizations of classical structures; the geometric attachment, coding hypotheses and phase rule are additional assumptions, not consequences of native continuous dynamics. Exact finite certificates and all seventeen original checkpoints accompany the series.
+\end{abstract}
+\tableofcontents
+
+\section{Geometric motivation and the declared model}\label{sec:geometry}
+The investigation began with overlapping-circle and octagon drawings. Their historical role is to explain the choice of questions. An equal-radius planar vesica with centre separation equal to the radius supplies a $60^\circ$ turn; an octagon supplies $45^\circ$. Together they generate $15^\circ\mathbb Z$ modulo $360^\circ$. The directions
+\begin{equation}\theta(j,k)=120j+45k\pmod{360},\qquad 0\le j<3,\quad0\le k<8\label{eq:angles}\end{equation}
+are distinct: equality first implies that the difference of the $j$ indices is divisible by three, and then that the difference of the $k$ indices is divisible by eight. This angular lattice is historical TriOctagon geometry; it is distinct from the native $3\to12$ covering and folded shell~\cite{S041,S042}. An angular subtraction yielding $300^\circ$ is not a vector-space dimension argument.
+
+Our exact spherical candidate consists of six caps $K_f=\{x\in S^2:f\cdot x\ge h\}$, $f\in\{\pm e_0,\pm e_1,\pm e_2\}$. Triple boundary closure forces $3h^2=1$. At $h=1/\sqrt3$ the caps cover the sphere, have eight triple vertices, twelve two-cap lenses, six single-cap regions and 24 boundary arcs. Indeed every unit vector has an absolute coordinate at least $1/\sqrt3$; three strict memberships would give squared norm greater than one. The cell census satisfies $8-24+18=2$. These are six global circles, with five relevant to a single cap and its neighbours. Exactly five distinct global circles cannot be invariant under the proper cube group: a non-great circle has orbit size at least six; a great circle has orbit size at least three, with no allowed decomposition of five into such orbit sizes.
+
+Let $V_8=\F_2^3$ and label a vertex by $v=v_0+2v_1+4v_2$. Our 24 formal coordinates are $(j,v)$, indexed $8j+v$. They are face--vertex flags, not spatial dimensions. The embedding is $p_v=((-1)^{v_0},(-1)^{v_1},(-1)^{v_2})/\sqrt3$. Following the outward-oriented boundary of the single-cap region assigns each flag its outgoing arc. This registers the flags equivariantly under the 24 proper rotations. An improper isometry reverses this convention. The Gray identification $k\mapsto k\mathbin{\mathrm{XOR}}(k\!>\!>\!1)$ with the planar octagon is a labeling choice, not an isometry.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{../../figures/I_geometry.pdf}\caption{Exact definitions used for the geometric attachment. The cap chart uses the CP02 stereographic formulas; the radial lines are reference angular directions. The star and path are Boolean supports on the cube, with integer vertex labels. Neither panel is fitted to the original drawing.}\label{fig:geometry}\end{figure}
+
+For reference, in stereographic coordinates $(u,v)=(x_0,x_1)/(1+x_2)$ the central circle has radius $\sqrt{(1-h)/(1+h)}$. Its four neighbours have centres $(\pm1/h,0),(0,\pm1/h)$ and radius $\sqrt{h^{-2}-1}$. These formulas, rather than a visual analogy, define Figure~\ref{fig:geometry}.
+\begin{figure}[htbp]\centering\includegraphics[width=.85\linewidth]{../../figures/shared_24_labels.pdf}\caption{The full 24-label oriented-arc registration on a cube projection. Each same-start triangle contains the three flags at one vertex. The graph is read from the retained exact adjacency, not inferred from the drawing. Colour identifies channel; integer labels are $8j+v$.}\label{fig:flags}\end{figure}
+
+\section{Two stages of complementary Hamming codes}\label{sec:hamming}
+All code operations below are over $\F_2$. A support is its incidence word; $\one$ is the eight-bit all-one word, integer mask 255. The first construction uses $C_{\rm aff}=\mathrm{RM}(1,3)$, the span of $1,v_0,v_1,v_2$. Fix a body diagonal $\{u,u+111\}$. Its star is
+\[
+S(u)=\{u,u+e_0,u+e_1,u+e_2\}.
+\]
+A shortest antipodal path, for an axis permutation $p$, visits $u,u+e_{p_0},u+e_{p_0}+e_{p_1},u+111$. Its sign is
+\begin{equation}\chi(u,p)=\operatorname{sgn}(p)(-1)^{v_0+v_1+v_2}\quad(v=u).\label{eq:chi}\end{equation}
+Reversal changes the order and all three displacement vectors and leaves this determinant sign unchanged. Equation~\eqref{eq:chi} uses the original $0/1$ embedding; the later $1-2v_j$ embedding reverses ambient orientation. We retain the historical sign names.
+
+\begin{proposition}[Marked-diagonal construction]\label{thm:eight}
+The all-one word, the star at one endpoint, and any two of the three paths of a chosen sign span a Type-II $[8,4,4]$ code $D_{d,h}$ with $C_{\rm aff}\cap D_{d,h}=\{0,\one\}$. The four diagonals and two signs give eight distinct codes.
+\end{proposition}
+\begin{proof}
+In the positive base branch the three four-set masks are 23,139,197. Their pair intersections have size two, so adjoining 255 gives a doubly-even self-orthogonal span. The linear map that XORs the vertex labels of a support annihilates $C_{\rm aff}$ and takes these masks to $7,5,3$, a basis of $\F_2^3$. Thus the span has dimension four and meets $C_{\rm aff}$ only in the constants. Each nonconstant word has weight four. Cube isometries transport the proof to every branch. Each branch contains exactly the two opposite stars of its chosen diagonal, and its sign distinguishes its path family, proving distinctness.
+\end{proof}
+The complete finite census of all $8!$ coordinate permutations of $C_{\rm aff}$ gives 30 codes and exactly eight complementary ones. A second census adjoins three independent mutually orthogonal weight-four words to $\one$ and obtains the same 30 codes from 6,720 admissible unordered triples. Exhaustiveness of the eight completions is a finite classification with explicit codeword sets, not a priority claim. Each marked branch has six proper cube rotations in its stabilizer.
+
+The later construction removes the chosen diagonal. Write $A=X_0+X_1+X_2$ for cube adjacency, where $X_j$ flips bit $j$, and $B=I+A$. In characteristic two, commuting flips give $A^2=I$, hence $B^2=0$. Its columns are all eight star masks. Elimination gives rank four, with basis masks $(113,178,212,232)$; symmetry gives $\im B=\ker B$. The star code $C_\star=\im B$ is Type II. Let $D_h$ be the span of \emph{all} shortest-path supports of sign $h$. Each has twelve distinct supports, with a four-dimensional span whose nonzero words are these twelve paths, two parity tetrahedra and $\one$.
+\begin{equation}
+C_\star\cap D_h=\{0,\one\},\qquad D_+\cap D_-=\{0,t,t+\one,\one\},\quad t=105.\label{eq:intersections}
+\end{equation}
+These identities are verified by the complete 16-word lists and the generating supports. Unlike $C_{\rm aff}$, $C_\star$ contains all stars and no tetrahedron. Both $D_h$ contain $t$. Proper rotations preserve the two individual path spans; reflection exchanges them. The two unmarked registrations must not be confused with the earlier eight marked ones.
+
+\section{The extension theorem and a binary moving operator}\label{sec:extension}
+The Turyn construction is classical; see Nebe's formulation and example~\cite{S053}. Here the purpose is to identify exactly which hypotheses recover it on these coordinates.
+\begin{theorem}[Conditional extension]\label{thm:extension}
+Let $C$ be a binary Type-II length-eight code and retain $U_C=\{(a,b,a+b):a,b\in C\}$. The Type-II self-dual codes containing $U_C$ are precisely
+\begin{equation}G(C,D)=\{(a+c,b+c,a+b+c):a,b\in C,\ c\in D\},\label{eq:turyn}\end{equation}
+where $D$ is Type II of length eight. Such a code has minimum weight eight if and only if $C\cap D=\{0,\one\}$.
+\end{theorem}
+\begin{proof}
+Orthogonality to the repeated pairs gives $U_C^\perp=\{(r+a,r+b,r):r\in\F_2^8,a,b\in C\}$. The block sum $\Sigma$ has kernel $U_C$ and maps this space onto $\F_2^8$. Expansion gives $x\cdot y=\Sigma x\cdot\Sigma y$. Also $\wt(x)+\wt(\Sigma x)\equiv0\pmod4$: at each vertex the four entries $r+a,r+b,r,r+a+b$ have weight zero or four when $a=b=0$, and weight two otherwise; the number of the latter vertices is even. Therefore the inverse image of $D=\Sigma G$ proves the first assertion and formula~\eqref{eq:turyn}.
+
+A nonconstant $d\in C\cap D$ produces $(d,0,0)$ of weight four. Conversely, with only the constants in the intersection, one nonzero block must be $\one$; two nonzero blocks lie in $C$ and have total weight at least eight; three nonzero blocks each have even weight, so their doubly-even total is at least eight. Repeated weight-four words attain eight.
+\end{proof}
+The classical uniqueness of the extended binary $[24,12,8]$ code identifies these as Golay realizations. Every retained branch has
+\begin{equation}W_G(z)=1+759z^8+2576z^{12}+759z^{16}+z^{24}.\label{eq:golayenumerator}\end{equation}
+The experiments enumerate the entire 4,096-word sets. Reusing $C$ in both roles produces 42 weight-four words. Thus three blocks without complementarity do not suffice.
+
+The native integer triad matrix is $L_3=J_3-3I_3$ (diagonal $-2$, off-diagonal $1$). Its source is pinned to the historical blob recorded in the supplement~\cite{S036,S037}. We \emph{adopt} reduction modulo two and attachment to cube adjacency:
+\begin{equation}K=(L_3\bmod2)\otimes B=(I_3+J_3)\otimes(I_8+A).\label{eq:K}\end{equation}
+Since $I_3+J_3$ is a rank-two projector and $B$ has rank four and square zero, $K^2=0$, $\rank K=8$, and $\im K=U_{C_\star}$. Requiring $Kw=0$ and $\Sigma w$ orthogonal to every path of sign $h$ gives precisely $G_h=G(C_\star,D_h)$. This is not reduction of arbitrary complex amplitudes or of the nonlinear recurrence. The adopted path constraints are independent of the native matrix. In this registration $(t,t,t)$ and its complement are genuine Golay dodecads; they were not codewords in the affine-moving registration.
+
+For the specific $r$-block family $\{(a_i+c):a_i\in C,\sum a_i=0,c\in D\}$, the dimension is $4r$ for odd $r$ and $4r-1$ for even $r$. The only nontrivial parameter kernel in even length is the common all-one choice. At $r=1$ the distance is four, at $r=2$ self-duality fails, and at $r=3$ both desired properties hold. Later odd $r$ also have minimum eight. Three is minimal within this family, not a uniqueness theorem about all possible geometric constructions.
+
+\section{A complete classification under declared symmetries}\label{sec:classification}
+Fix the global channel cycle $R:(w_0,w_1,w_2)\mapsto(w_2,w_0,w_1)$. It differs from a spatial rotation, which also moves vertices, and from Griess triality. The projector $I+R+R^2$ splits an invariant self-dual code into balanced triples and even triples. Encode the latter by
+\[
+0\leftrightarrow000,\quad1\leftrightarrow011,\quad\omega\leftrightarrow101,\quad\omega^2\leftrightarrow110,\qquad\omega^2+\omega+1=0.
+\]
+Then $R$ is scalar multiplication by $\omega$, the binary pairing is $\operatorname{Tr}(x\bar y)$, and the moving code is Hermitian self-dual of dimension four over $\F_4$. The fixed code is a binary Type-II $D$ of dimension four. If $s$ is a moving support and $d\in D$, the mixed word weight is
+\begin{equation}3\wt(d)+2|s|-4|d\cap s|.\label{eq:mixed}\end{equation}
+There are two weight-four obstructions. A moving word of weight two with $d=0$ already gives binary weight four. The Hermitian code is even, so these words must first be excluded, giving moving minimum distance at least four. Thereafter the only weight-four case in~\eqref{eq:mixed} is a moving weight-four support shared with $D$.
+
+\begin{proposition}[Census under a channel cycle]\label{thm:census}
+There are 524,880 labelled Type-II $[24,12,8]$ codes invariant under this fixed $R$. Imposing also every proper cube rotation leaves twelve. Imposing also a global channel transposition leaves four. Requiring additionally reflection invariance of the moving support system leaves exactly $G_+$ and $G_-$.
+\end{proposition}
+\begin{proof}
+Every binary Type-II $C$ extends to $C_4=C+\omega C$. Twisting coordinates by $\omega^{f_v}$ preserves its Hermitian form and weight-four supports. A diagonal stabilizer must be constant on each weight-four support: a supported subspace of dimension greater than one would allow cancellation at a coordinate and contradict distance four. Those supports connect every pair of coordinates, so only a uniform phase stabilizes. Thus each of the 30 support systems has $3^7$ distinct normalized twists.
+
+For completeness, let $M_{2m}$ count maximal isotropic Hermitian subspaces in $\F_4^{2m}$. Counting isotropic lines and quotienting their perpendiculars gives $M_{2m}=(2^{2m-1}+1)M_{2m-2}$, $M_0=1$. A weight-two isotropic line splits off its coordinate pair; distinct such lines in a self-dual code have disjoint supports. Inclusion-exclusion therefore gives the number with no weight-two words as
+\[
+\sum_{k=0}^4(-1)^k\frac{8!\,3^k}{(8-2k)!2^k k!}M_{8-2k}
+=114939-74844+51030-34020+8505=65610=30\cdot3^7.
+\]
+The explicit twists exhaust them. Each binary support system has eight complementary choices of $D$, giving $30\cdot8\cdot3^7=524880$. Without a spatial condition, a global channel transposition conjugates all coordinate phases while fixing the vertices. Invariance forces the relative twists to vanish modulo a uniform phase, leaving $30\cdot8=240$ channel-$S_3$-invariant codes. This separate count is not the four remaining after cube symmetry is also imposed.
+
+The complete 30-code census shows only $C_{\rm aff},C_\star,D_+,D_-$ invariant under proper cube rotations. The only ordered complementary pairs among these are $(C_\star,D_\pm)$ and $(D_\pm,C_\star)$. Even bit flips act transitively on each parity tetrahedron and have order two, so an invariant phase field is constant on each tetrahedron. Odd axis permutations in proper rotations interchange these tetrahedra and conjugate the scalar. Consequently three relative phases work for each of four pairs. A global channel transposition conjugates without moving vertices and forces zero relative phase. Reflection invariance of the moving supports then selects $C_\star$.
+\end{proof}
+The binary-code subcensus and distinctness of all 65,610 Hermitian reduced matrices are exhaustive finite parts of the proof. An independent count uses the unique Golay orbit and the Mathieu $3^8$ cycle centralizer: $3^8 8!/504=524880$~\cite{S018}. Mathieu and Monster class names must not be identified. Requiring reflection invariance of the \emph{whole} code, rather than only its moving supports, leaves zero codes under these assumptions.
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{../../figures/I_selection.pdf}\caption{Successive conditional counts, not a derivation of the assumptions from geometry. The final two codes are exchanged by reflection.}\end{figure}
+
+The oriented-arc registration gives a truncated-cube graph on 24 labels: connect outgoing arcs sharing a start and connect reverse arcs. Its 36 edges give diameter six. Independent local predicates on a ball can enforce at most the span of dual checks supported there. For a self-dual code, these are its shortened codewords. At radii $0,1,2,3,4,5,6$, their combined ranks are $0,0,0,8,12,12,12$. At radius three the supported checks are exactly the 24 columns of $K$, so both signs admit the same 65,536 global patterns. Radius four recovers the full code. This excludes independent local acceptance rules of radius at most three from choosing handedness; it does not exclude message passing or hidden variables.
+
+\section{Cubic weight, multiplication and its gauge}\label{sec:loop}
+For a doubly-even code define
+\begin{equation}q(x)=\wt(x)/4\bmod2,\quad b(x,y)=|x\cap y|/2\bmod2,\quad a(x,y,z)=|x\cap y\cap z|\bmod2.\label{eq:cubic}\end{equation}
+Integer intersection identities give $q(x+y)+q(x)+q(y)=b(x,y)$ and $b(x+y,z)+b(x,z)+b(y,z)=a(x,y,z)$. The last form is alternating and trilinear. A fourth polarization vanishes. The cubic-code-loop construction is classical~\cite{S023,S029,S030}; the checked explicit polynomial treatment is in Morier-Genoud--Ovsienko, \S9~\cite{S003}. The original Griess and Hsu articles were bibliographically checked but not fully accessible in the audit; their priority is acknowledged without pretending to have reread them in full.
+
+One can aggregate outgoing occupancies modulo eight before extracting a binary sign. Giving each occupied flag phase $\zeta=e^{i\pi/4}$ produces $\zeta^{\wt(x)}=(-1)^{q(x)}$. Under a uniform phase assumption, reality on weights eight and twelve forces $z^4=\pm1$; the negative choice is the nontrivial sign. This is an adopted discrete phase convention, not a physical phase law. For~\eqref{eq:turyn}, vertexwise counting gives
+\begin{align}
+\wt(x)&=3|c|+2|a\cup b|-4|c\cap(a\cup b)|,\nonumber\\
+q(x)&=|c|/4+|a\cap b|/2+|a\cap c|+|b\cap c|+|a\cap b\cap c|\pmod2.\label{eq:qblock}
+\end{align}
+
+In an ordered code basis, write $q(x)=\sum q_ix_i+\sum_{i<j}b_{ij}x_ix_j+\sum_{i<j<k}a_{ijk}x_ix_jx_k$. Define
+\begin{align}
+\theta(x,y)={}&\sum_iq_ix_iy_i+\sum_{i<j}b_{ij}x_iy_j\nonumber\\
+&+\sum_{i<j<k}a_{ijk}(x_ix_jy_k+x_ix_ky_j+x_jx_ky_i),\label{eq:factor}\\
+(x,s)(y,t)={}&(x+y,s+t+\theta(x,y)).\label{eq:product}
+\end{align}
+Direct expansion proves $\theta(x,x)=q(x)$, $\theta(x,y)+\theta(y,x)=b(x,y)$ and $\delta\theta(x,y,z)=a(x,y,z)$. Translations in~\eqref{eq:product} are bijective, so it is a loop. In the Moufang identity $(XY)(ZX)=X((YZ)X)$ the two nonzero reassociation contributions are both $a(x,y,z)$ and cancel; the remaining one is $a(x,y+z,x)=0$. This proves the identity for all inputs. The Golay loop has $2^{13}=8192$ elements.
+
+If two normalized factor sets have the same three forms, their difference is a symmetric associative 2-cocycle with zero diagonal. Its extension is an elementary abelian group and hence a split vector-space extension. The difference is a coboundary $\delta f$, exactly a change of representative signs. This proves uniqueness up to section, not uniqueness among arbitrary products on the picture. CP03 compared all $2^{24}$ ordered codeword pairs to the earlier factor set and found an explicit 1,792-word rephasing. Basis-dependent monomial counts are not invariants.
+
+In the historical marked negative branch, repeat the supports $S=\{0,1,2,4\}$, $P=\{0,1,5,7\}$ and $T=\{0,2,3,7\}$ in all three channels. Their seven nonzero combinations have weight twelve, pairs intersect in two vertices before repetition, and the generator triple shares one vertex. Their signed span is the 16-element octonion loop; an explicit Fano-table rephasing checks all 256 products. This example belongs to the marked branch and is not silently substituted into $D_h$ of the unmarked construction.
+
+\begin{proposition}[Independent vertex-sign obstruction]\label{thm:localphase}
+No normalized factor set for this marked-branch cubic can be written $\theta(x,y)=\sum_v f_v(x|_v,y|_v)$ with arbitrary independent functions of the three outgoing bits at one vertex.
+\end{proposition}
+\begin{proof}
+On the repeated diagonal codeword $(c,c,c)$ each local restriction is either 000 or 111. Thus $\theta(x,x)$ would be affine-linear in $c$, and normalization makes it linear on this subcode. The repeated $S,P,S+P$ above all have $q=1$, contradicting linearity. The diagonal $q$ is unchanged by a section change, so the obstruction applies in every gauge.
+\end{proof}
+For an actual $120^\circ$ rotation $R$ preserving the chosen branch, an automorphism lift is $(x,s)\mapsto(Rx,s+k(x))$, with $\delta k=\theta(Rx,Ry)+\theta(x,y)$. Existence follows from the section argument. The cube of any lift is an invariant linear character; adding that character cancels it because the order is odd. In the retained section the computed lift already has order three, flips 2,048 representatives, and is checked on all ordered pairs. An adapted section removes its correction. This is a loop rotation, not an identification with classical Griess triality.
+
+\section{Nearest sextets and the interface obstruction}\label{sec:sextets}
+Return to the unmarked $G_h$. The six old normal ports are $P_{j,b}=\{(j,v):v_j=b\}$. Only the three opposite pairs have octad unions. A genuine sextet has six disjoint tetrads with all fifteen pair unions octads. Classical sextets and their 1,771-member census are described by Bray--Curtis~\cite{S049}; the retained search enumerates that full set. A code automorphism preserves the number of octad pair unions and therefore cannot turn the old partition into a genuine sextet.
+
+\begin{theorem}[Nearest reconnection]\label{thm:nearest}
+For the membership cost counting reassigned coordinate labels, the nearest genuine sextets to the old ports have cost six. Exactly four attain it, indexed by cube body diagonals. For $d=\{u,u+111\}$, exchange $u+e_j$ with $u+e_j+111$ in channel $j$. The resulting tetrads are $\{j\}\times S(u)$ and $\{j\}\times S(u+111)$.
+\end{theorem}
+\begin{proof}
+Across distinct channels the union of two such tetrads is a Golay word by~\eqref{eq:turyn}, since their supports are equal or complementary $C_\star$ words. Opposite tetrads fill one axis octad. The three swaps thus attain six.
+
+All sextet tetrads have a common coset $s$ modulo $G_h$. The old opposite pairs have three distinct cosets $p_j$. Their pairwise differences have minimum coset weight four; this lemma is checked on all 4,096 representatives of each of the three cosets in both signs. If $s=p_j$, the other four old ports each differ from their matched tetrad in at least four coordinates and the reassignment cost is at least eight. Otherwise each of six ports needs at least one replacement, so cost is at least six.
+
+At equality each symmetric difference is a duad. A coset has at most one duad representative, since two would differ by a word of weight at most four. Opposite ports therefore use the same duad, preserving each axis octad. In an axis-preserving sextet all three channels use the same complementary pair of weight-four $C_\star$ words: the zero block in a pair-union Golay word forces its other blocks into $C_\star$ with difference in $C_\star\cap D_h$. There are seven pairs, four star pairs and three diagonal-rectangle pairs. Stars meet each face in one or three positions and have optimal total matching score 18; rectangles meet faces in two and score 12. Hence only the four star pairs attain six.
+\end{proof}
+The three transpositions, in 24-coordinate indexing, are
+\begin{center}\begin{tabular}{cl}\toprule $u$&Pairs exchanged\\\midrule
+0&(1,6), (10,13), (19,20)\\1&(0,7), (11,12), (18,21)\\2&(3,4), (8,15), (17,22)\\3&(2,5), (9,14), (16,23)\\\bottomrule\end{tabular}\end{center}
+Proper rotations act transitively on the four choices, so an unmarked rotation-invariant input cannot select one equivariantly. A state, boundary condition or new rule is needed. Passive reassignment of port membership differs from actively applying the permutation to a word, which sends $G_h$ to $\sigma_dG_h$. Paper II studies the explicitly changed interface; Paper III lifts the resulting classical lattice operator. Neither change is automatic dynamics.
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{../../figures/shared_ports.pdf}\caption{The old and reconnected membership partitions for $d=0$. Three transpositions change six labels and replace the three valid opposite-pair octad unions by all fifteen sextet pair unions. The other three registrations follow from the explicit swap table.}\end{figure}
+
+\section{Finite evidence, reproducibility and limits}\label{sec:evidence}
+The independent archival baseline is commit \texttt{7c9cb402bed5}. This manuscript uses CP01--03 and CP06, the CP11 sextet census, and CP12's minimality proof. The shared claim map resolves every accepted claim to an exact checkpoint line and result path. To reproduce historical outputs, use disposable verified copies and the dependency order in the supplement; never overwrite retained JSON. The accepted A1--B record contains exact reruns of all seventeen scripts. Stage C--D typesetting performs none of those experiments.
+
+The classical Leech construction~\cite{X_Leech1967,S009}, on this Golay registration, consists of $v/\sqrt8$ with common coordinate parity $m$, $(v-m\one)/2\bmod2\in G$, and $\sum v_i\equiv4m\pmod8$. It is even, unimodular and rootless; CP01 enumerated the complete minimum shell:
+\begin{center}\begin{tabular}{lr}\toprule Raw family&Vectors\\\midrule
+Two $\pm4$ entries&1,104\\Eight $\pm2$ entries on an octad, even sign parity&97,152\\One $\mp3$, twenty-three $\pm1$, Golay signs&98,304\\\midrule Total&196,560\\\bottomrule\end{tabular}\end{center}
+The 98,280 antipodal lines and the formal dimensions $300+98280+98304$ motivate the classical algebra in Paper III. They do not determine its multiplication. In particular $300=\dim\Sym^2\R^{24}$ has no dependence on angular degree units.
+
+The literature review is bounded. Turyn construction, Golay uniqueness, code loops, octonion restrictions and sextets are prior mathematics. Potentially useful contributions here are the explicit geometric registration, exact conditional selection and locality analyses; no first-discovery claim is made. The choices of carrier, formal coordinates, binary reduction, completion constraints and multiplication framework remain visible premises. There is no derivation of Monster necessity, physical spacetime or a quantum advantage.
+\sharedack
+{\small\bibliographystyle{plain}\bibliography{../../shared/references}}
+\end{document}
